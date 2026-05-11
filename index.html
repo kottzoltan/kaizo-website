@@ -881,7 +881,7 @@
         Ügyfélszolgálati AI ügynökök: időpontfoglalás, általános ügyfélszolgálat, elégedettségmérés — hanggal és chattel, böngészőben (mikrofon engedély szükséges).
       </p>
       <p class="reveal d3" style="margin-top:1rem">
-        <a class="btn btn-cyan" href="#kaizo-ai-agents"
+        <a class="btn btn-cyan" href="kaizo-ai-agents.html" target="_blank" rel="noopener"
            data-hu="AI ügynökök" data-en="AI agents">AI ügynökök</a>
       </p>
     </div>
@@ -987,9 +987,9 @@
         Próbáld ki élőben.
       </h2>
       <p class="section-body reveal d2" style="text-align:center;max-width:620px;margin:0 auto"
-         data-hu="CRM és ERP: demó példaadatokkal. AI ügynökök: hang + gépelés, háttér-API-val (LLM és TTS) — Chrome és mikrofon ajánlott."
-         data-en="CRM & ERP: sample-data demos. AI agents use hosted LLM/TTS endpoints — Chrome and microphone recommended.">
-        CRM és ERP: demó példaadatokkal. AI ügynökök: hang + gépelés, háttér-API-val (LLM és TTS) — Chrome és mikrofon ajánlott.
+         data-hu="CRM és ERP: demó példaadatokkal. AI ügynökök: hang + gépelés külön oldalon (új lap), háttér-API-val — Chrome és mikrofon ajánlott."
+         data-en="CRM & ERP: sample-data demos. AI agents (voice + typing) open on a separate page (new tab) with the hosted API — Chrome and microphone recommended.">
+        CRM és ERP: demó példaadatokkal. AI ügynökök: hang + gépelés külön oldalon (új lap), háttér-API-val — Chrome és mikrofon ajánlott.
       </p>
       <div class="demo-cards reveal d3">
         <a class="demo-card" href="kaizo-crm.html" target="_blank">
@@ -1018,7 +1018,7 @@
           </p>
           <span class="demo-card-cta" data-hu="ERP megnyitása" data-en="Open ERP">ERP megnyitása</span>
         </a>
-        <a class="demo-card" href="#kaizo-ai-agents">
+        <a class="demo-card" href="kaizo-ai-agents.html" target="_blank" rel="noopener">
           <div class="demo-card-icon">🤖</div>
           <div>
             <div class="demo-card-title" data-hu="AI ügynökök" data-en="AI agents">AI ügynökök</div>
@@ -1029,7 +1029,7 @@
              data-en="Voice + typing: four demo agents — intro and replies from the Aivio API (/robots, /think, /speak).">
             Hang + gépelés: négy demó ügynök; bemutatkozás és válasz az Aivio háttér-API-tól (/robots, /think, /speak).
           </p>
-          <span class="demo-card-cta" data-hu="Megnyitás a demó részben" data-en="Open demo section">Megnyitás a demó részben</span>
+          <span class="demo-card-cta" data-hu="Demó megnyitása" data-en="Open demo">Demó megnyitása</span>
         </a>
       </div>
       <div id="kaizo-ai-agents" class="reveal d3" data-agent-api="same-origin">
@@ -1292,8 +1292,6 @@ function applyLang(lang) {
     if (!val) return;
     // Use innerHTML for elements that contain markup (br, em); allow <b> in pills
     if (['H1','H2','H3'].includes(el.tagName) || el.tagName === 'P' && el.closest('.section-title')) {
-      el.innerHTML = val;
-    } else if (el.closest('.kaizo-agent-topbar')) {
       el.innerHTML = val;
     } else {
       el.textContent = val;
