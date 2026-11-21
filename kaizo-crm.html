@@ -444,9 +444,10 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
       <div style="padding:1.2rem;display:flex;flex-direction:column;gap:.8rem;">
         <div id="kaizo-account-box" style="font-size:.84rem;line-height:1.6;color:var(--dim)"></div>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-          <button class="bpp" onclick="kaizoUpgrade('starter')">Előfizetés (Starter)</button>
+          <button class="bpp" onclick="kaizoUpgrade('starter')">Előfizetés · Starter</button>
           <button class="bpp" onclick="kaizoUpgrade('growth')">Growth</button>
-          <button style="background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:.38rem 1rem;font-size:.76rem;font-family:'DM Sans',sans-serif;color:var(--dim);cursor:pointer;" onclick="kaizoBillingPortal()">Számlázás kezelése</button>
+          <button class="bpp" onclick="kaizoUpgrade('pro')">Pro</button>
+          <button style="background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:.38rem 1rem;font-size:.76rem;font-family:'DM Sans',sans-serif;color:var(--dim);cursor:pointer;" onclick="kaizoBillingPortal()">Stripe számlázás kezelése</button>
           <button style="background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:.38rem 1rem;font-size:.76rem;font-family:'DM Sans',sans-serif;color:var(--dim);cursor:pointer;" onclick="kaizoLogout()">Kijelentkezés</button>
         </div>
         <div id="conn-log" style="font-size:.74rem;color:var(--mu);font-family:'DM Mono',monospace;line-height:1.6;display:none"></div>

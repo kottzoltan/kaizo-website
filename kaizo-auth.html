@@ -59,7 +59,7 @@
         <button class="btn btn-cyan" type="submit">14 napos próba indítása</button>
       </form>
       <button class="btn btn-ghost" type="button" onclick="onDemo()">Közös demó kipróbálása</button>
-      <p class="hint">A saját próba izolált workspace-t hoz létre példaadatokkal. A közös demó egy megosztott fiók — ideális gyors körbenézéshez.</p>
+      <p class="hint">A saját próba izolált workspace-t hoz létre példaadatokkal (14 nap). A próba után a CRM Beállításokból Stripe Checkouttal előfizethetsz (Starter / Growth / Pro). A közös demó egy megosztott fiók — gyors körbenézéshez.</p>
     </div>
     <p class="hint" style="text-align:center"><a href="index.html">← Vissza a kaizo.hu-ra</a></p>
   </div>
@@ -119,7 +119,12 @@ if (params.get('tab') === 'register') showTab('register');
 if (params.get('billing') === 'success') {
   const el = document.getElementById('msg');
   el.className = 'ok';
-  el.textContent = 'Előfizetés rendben. Lépj be a fiókodba.';
+  el.textContent = 'Stripe előfizetés rendben. Lépj be, majd nyisd meg a CRM-et.';
+}
+if (params.get('billing') === 'cancel') {
+  const el = document.getElementById('msg');
+  el.className = 'err';
+  el.textContent = 'A fizetés megszakítva. Bármikor újraindíthatod a CRM Beállításokból.';
 }
 if (params.get('demo') === '1') onDemo();
 </script>

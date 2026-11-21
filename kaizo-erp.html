@@ -529,6 +529,17 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
         </div>
       </div>
     </div>
+    <div class="card"><div class="ch"><span class="ct">Előfizetés (Stripe)</span></div>
+      <div style="padding:1.2rem;display:flex;flex-direction:column;gap:.8rem;">
+        <p style="font-size:.8rem;color:var(--dim);margin:0;line-height:1.5">A 14 napos próba után online előfizetés Checkouttal. Részletek a CRM Beállításokban is.</p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="bpp" style="width:fit-content" onclick="kaizoUpgrade('starter')">Starter</button>
+          <button class="bpp" style="width:fit-content" onclick="kaizoUpgrade('growth')">Growth</button>
+          <button class="bpp" style="width:fit-content" onclick="kaizoUpgrade('pro')">Pro</button>
+          <button class="bpp" style="width:fit-content;background:var(--s2);color:var(--dim)" onclick="kaizoBillingPortal()">Portal</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1929,6 +1940,22 @@ async function kaizoHydrateErp() {
   }));
 }
 
+async function kaizoUpgrade(plan) {
+  try {
+    const s = await Kaizo.api('/api/billing/checkout', { method: 'POST', body: { plan } });
+    if (s.url) location.href = s.url;
+  } catch (e) {
+    showToast(e.message || 'Stripe nincs beállítva ezen a környezeten.');
+  }
+}
+async function kaizoBillingPortal() {
+  try {
+    const s = await Kaizo.api('/api/billing/portal', { method: 'POST', body: {} });
+    if (s.url) location.href = s.url;
+  } catch (e) {
+    showToast(e.message || 'Nincs Stripe-ügyfél.');
+  }
+}
 async function kaizoLogout() {
   await Kaizo.logout();
   location.href = 'kaizo-auth.html?next=kaizo-erp.html';
