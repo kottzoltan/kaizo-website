@@ -2,10 +2,12 @@
 <html lang="hu" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta name="kaizo-api-base" content="https://app.kaizo.hu">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kaizo ERP</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="kaizo-api.js"></script>
 <script src="kaizo-erp-i18n.js"></script>
 <style>
 :root{--cyan:#29acd9;--cyan-dim:rgba(41,172,217,0.15);--green:#34c759;--orange:#ff9500;--red:#ff3b30;--purple:#af52de;--r:14px;--rs:8px;--sw:220px;}
@@ -518,11 +520,13 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
         </div>
       </div>
     </div>
-    <div class="card"><div class="ch"><span class="ct">Odoo API Kapcsolat</span></div>
+    <div class="card"><div class="ch"><span class="ct">Kaizo fiók</span></div>
       <div style="padding:1.2rem;display:flex;flex-direction:column;gap:.8rem;">
-        <div><div style="font-size:.68rem;color:var(--mu);margin-bottom:.3rem;letter-spacing:.1em;text-transform:uppercase">Odoo URL</div><input type="text" placeholder="https://yourcompany.odoo.com" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:.4rem .7rem;font-size:.8rem;color:var(--tx);font-family:'DM Mono',monospace;outline:none;"></div>
-        <div><div style="font-size:.68rem;color:var(--mu);margin-bottom:.3rem;letter-spacing:.1em;text-transform:uppercase">API Key</div><input type="password" placeholder="••••••••••" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:.4rem .7rem;font-size:.8rem;color:var(--tx);font-family:'DM Mono',monospace;outline:none;"></div>
-        <button class="bpp" style="width:fit-content">Kapcsolat tesztelése</button>
+        <div id="kaizo-account-box" style="font-size:.84rem;line-height:1.6;color:var(--dim)"></div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="bpp" style="width:fit-content" onclick="location.href='kaizo-crm.html'">CRM megnyitása</button>
+          <button class="bpp" style="width:fit-content" onclick="kaizoLogout()">Kijelentkezés</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1879,6 +1883,71 @@ setLang(LANG);
 addLine('oi'); addLine('oi');
 addLine('ii'); addLine('ii');
 addLine('po'); addLine('po');
+
+function invPayState(inv) {
+  const gross = Number(inv.grossAmount) || 0;
+  const paid = Number(inv.paidAmount) || 0;
+  if (inv.status === 'paid' || (gross > 0 && paid >= gross)) return 'paid';
+  if (paid > 0) return 'partial';
+  return 'not_paid';
+}
+
+async function kaizoHydrateErp() {
+  const [invoices, payments, companies] = await Promise.all([
+    Kaizo.api('/api/invoices?limit=100'),
+    Kaizo.api('/api/payments?limit=100'),
+    Kaizo.api('/api/companies?limit=100'),
+  ]);
+  const coById = Object.fromEntries((companies.data || []).map(c => [c.id, c]));
+  OI = (invoices.data || []).map(inv => {
+    const gross = Number(inv.grossAmount) || 0;
+    const paid = Number(inv.paidAmount) || 0;
+    return {
+      id: inv.id,
+      name: inv.invoiceNumber || 'Piszkozat',
+      partner: (coById[inv.companyId] && coById[inv.companyId].name) || '—',
+      invoice_date: inv.issueDate,
+      invoice_date_due: inv.dueDate,
+      amount_untaxed: Number(inv.netAmount) || 0,
+      amount_total: gross,
+      amount_residual: Math.max(0, gross - paid),
+      payment_state: invPayState(inv),
+      currency: inv.currency || 'HUF',
+      ref: inv.id.slice(0, 8),
+      notes: inv.notes || '',
+    };
+  });
+  PAY = (payments.data || []).map(p => ({
+    id: p.id,
+    name: p.reference || p.id.slice(0, 8),
+    partner: '—',
+    date: p.paymentDate,
+    typeKey: p.type === 'outgoing' ? 'out' : 'in',
+    journal: p.paymentMethod || '—',
+    amount: Number(p.amount) || 0,
+    state: 'posted',
+  }));
+}
+
+async function kaizoLogout() {
+  await Kaizo.logout();
+  location.href = 'kaizo-auth.html?next=kaizo-erp.html';
+}
+
+(async () => {
+  try {
+    const me = await Kaizo.requireAuth('kaizo-erp.html');
+    if (!me) return;
+    const box = el('kaizo-account-box');
+    if (box && me.workspace) {
+      box.innerHTML = `<strong style="color:var(--tx)">${me.workspace.name}</strong><br>${me.user.email}<br>Csomag: ${me.workspace.plan}`;
+    }
+    await kaizoHydrateErp();
+    renderOI(); renderPay();
+  } catch (e) {
+    console.error(e);
+  }
+})();
 </script>
 </body>
 </html>

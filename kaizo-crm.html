@@ -2,6 +2,7 @@
 <html lang="hu" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta name="kaizo-api-base" content="https://app.kaizo.hu">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kaizo CRM</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -238,6 +239,7 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
       <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
     </div>
     <button class="tbb" onclick="toggleTheme()">🌙</button>
+    <span id="trial-chip" style="font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);white-space:nowrap"></span>
   </div>
 </header>
 <div class="content">
@@ -436,29 +438,16 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
     </div>
     <div class="card">
       <div class="ch">
-        <span class="ct">Odoo API Kapcsolat</span>
-        <span id="conn-badge" class="badge bdr">⚫ Nincs kapcsolat</span>
+        <span class="ct">Kaizo fiók</span>
+        <span id="conn-badge" class="badge bw">● Éles adat</span>
       </div>
       <div style="padding:1.2rem;display:flex;flex-direction:column;gap:.8rem;">
-        <div>
-          <div style="font-size:.68rem;color:var(--mu);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.1em">Odoo URL</div>
-          <input id="cfg-url" type="text" placeholder="https://yourcompany.odoo.com" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:.4rem .7rem;font-size:.8rem;color:var(--tx);font-family:'DM Mono',monospace;outline:none;">
-        </div>
-        <div>
-          <div style="font-size:.68rem;color:var(--mu);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.1em">Adatbázis neve</div>
-          <input id="cfg-db" type="text" placeholder="your_database" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:.4rem .7rem;font-size:.8rem;color:var(--tx);font-family:'DM Mono',monospace;outline:none;">
-        </div>
-        <div>
-          <div style="font-size:.68rem;color:var(--mu);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.1em">Felhasználónév (email)</div>
-          <input id="cfg-user" type="email" placeholder="admin@yourcompany.com" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:.4rem .7rem;font-size:.8rem;color:var(--tx);font-family:'DM Mono',monospace;outline:none;">
-        </div>
-        <div>
-          <div style="font-size:.68rem;color:var(--mu);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.1em">API Key / Jelszó</div>
-          <input id="cfg-key" type="password" placeholder="••••••••••••" style="width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:.4rem .7rem;font-size:.8rem;color:var(--tx);font-family:'DM Mono',monospace;outline:none;">
-        </div>
+        <div id="kaizo-account-box" style="font-size:.84rem;line-height:1.6;color:var(--dim)"></div>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-          <button class="bpp" onclick="odooConnect()">🔌 Kapcsolódás & Betöltés</button>
-          <button style="background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:.38rem 1rem;font-size:.76rem;font-family:'DM Sans',sans-serif;color:var(--dim);cursor:pointer;" onclick="odooTestConn()">Kapcsolat tesztelése</button>
+          <button class="bpp" onclick="kaizoUpgrade('starter')">Előfizetés (Starter)</button>
+          <button class="bpp" onclick="kaizoUpgrade('growth')">Growth</button>
+          <button style="background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:.38rem 1rem;font-size:.76rem;font-family:'DM Sans',sans-serif;color:var(--dim);cursor:pointer;" onclick="kaizoBillingPortal()">Számlázás kezelése</button>
+          <button style="background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:.38rem 1rem;font-size:.76rem;font-family:'DM Sans',sans-serif;color:var(--dim);cursor:pointer;" onclick="kaizoLogout()">Kijelentkezés</button>
         </div>
         <div id="conn-log" style="font-size:.74rem;color:var(--mu);font-family:'DM Mono',monospace;line-height:1.6;display:none"></div>
       </div>
@@ -466,26 +455,10 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
   </div>
   <!-- API Docs -->
   <div class="card">
-    <div class="ch"><span class="ct">📖 Integráció — hogyan működik?</span></div>
+    <div class="ch"><span class="ct">📖 Saját Kaizo adatbázis</span></div>
     <div style="padding:1.2rem;display:flex;flex-direction:column;gap:1rem;">
       <div style="background:var(--s2);border-radius:var(--rs);padding:1rem;font-size:.78rem;line-height:1.7;color:var(--dim)">
-        <div style="font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--tx);margin-bottom:.6rem">🔄 Adatfolyam</div>
-        <div>1. <strong style="color:var(--tx)">Kapcsolódás</strong> → Odoo session auth (<code style="font-family:'DM Mono',monospace;font-size:.74rem;color:var(--cyan)">/web/dataset/call_kw</code>)</div>
-        <div>2. <strong style="color:var(--tx)">Betöltés</strong> → <code style="font-family:'DM Mono',monospace;font-size:.74rem;color:var(--cyan)">crm.lead.search_read()</code> → LEADS tömb feltöltése</div>
-        <div>3. <strong style="color:var(--tx)">Létrehozás</strong> → <code style="font-family:'DM Mono',monospace;font-size:.74rem;color:var(--cyan)">crm.lead.create()</code> → visszakapja az új ID-t → hozzáadja a LEADS tömbhöz</div>
-        <div>4. <strong style="color:var(--tx)">Fázis mozgatás</strong> → <code style="font-family:'DM Mono',monospace;font-size:.74rem;color:var(--cyan)">crm.lead.write({id}, {stage_id})</code></div>
-        <div>5. <strong style="color:var(--tx)">Demo mód</strong> → Ha nincs kapcsolat, lokális adatokkal dolgozik, semmi nem veszik el munkamenetenként</div>
-      </div>
-      <div style="background:var(--s2);border-radius:var(--rs);padding:1rem">
-        <div style="font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--tx);margin-bottom:.6rem">📋 Szükséges Odoo jogosultságok</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;font-size:.76rem;color:var(--dim)">
-          <div>✅ crm.lead — read, write, create</div>
-          <div>✅ res.partner — read, write, create</div>
-          <div>✅ crm.stage — read</div>
-          <div>✅ mail.activity — read, write, create</div>
-          <div>✅ crm.team — read</div>
-          <div>✅ res.users — read</div>
-        </div>
+        A CRM a Kaizo backendhez csatlakozik (JWT). A pipeline, ügyfelek, aktivitások a saját Postgres adatbázisban élnek — nem Odoo.
       </div>
     </div>
   </div>
@@ -748,6 +721,7 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
 
 </div></div></div>
 
+<script src="kaizo-api.js"></script>
 <script src="kaizo-crm-i18n.js"></script>
 <script>
 const I18N = window.KaizoCRM_i18n || { hu: {}, en: {} };
@@ -791,7 +765,7 @@ function setLang(lang) {
   if (d) { updateDashChart(d); updateForecastChart(d); }
   setConnBadge(connBadgeState);
 }
-const TODAY = '2025-03-20';
+const TODAY = new Date().toISOString().slice(0, 10);
 const AVC = {'Nagy Ádám':'#29acd9','Balogh Éva':'#af52de','Fekete Péter':'#ff9500','Szabó Rita':'#34c759'};
 const STAGE_COL = {1:'#29acd9',2:'#ff9500',3:'#af52de',4:'#ff6b35',5:'#34c759'};
 const STAGE_ODOO_HU = ['Új Lead','Minősített','Ajánlat','Tárgyalás','Megnyert','Elveszett'];
@@ -1038,8 +1012,8 @@ function renderPipeline() {
       col.classList.remove('drag-over');
       dropZone.querySelector('.drag-placeholder')?.remove();
 
-      const id = parseInt(e.dataTransfer.getData('text/plain'));
-      const lead = LEADS.find(l => l.id === id);
+      const id = e.dataTransfer.getData('text/plain');
+      const lead = LEADS.find(l => String(l.id) === String(id));
       if (!lead || lead.stageId === st.id) return;
 
       lead.stageId = st.id;
@@ -1427,262 +1401,255 @@ function setStars(n) {
 }
 
 /* ══════════════════════════════════════════════════════
-   ODOO API RÉTEG
-   Cursor-ban: cseréld az ODOO_CONFIG értékeket, a többi
-   függvény automatikusan az Odoo-ba ment/olvas.
+   KAIZO API RÉTEG
 ══════════════════════════════════════════════════════ */
 
-let ODOO_CONFIG = {
-  url:  localStorage.getItem('odoo_url')  || '',
-  db:   localStorage.getItem('odoo_db')   || '',
-  user: localStorage.getItem('odoo_user') || '',
-  key:  localStorage.getItem('odoo_key')  || '',
-  uid:  null,   // session_id bejelentkezés után
-  connected: false,
-};
+let ODOO_CONFIG = { connected: true };
+let KAIZO_PIPELINE_ID = null;
+let KAIZO_STAGES = [];
+let KAIZO_MEMBERS = [];
 
-// Betöltéskor visszatöltjük a mentett konfigot a beállítások oldalra
-function loadCfgToForm() {
-  if(el('cfg-url'))  el('cfg-url').value  = ODOO_CONFIG.url;
-  if(el('cfg-db'))   el('cfg-db').value   = ODOO_CONFIG.db;
-  if(el('cfg-user')) el('cfg-user').value = ODOO_CONFIG.user;
-  // kulcsot ne töltsük vissza, biztonsági okokból
+function kaizoStageNum(uuid) {
+  const i = KAIZO_STAGES.findIndex(s => s.id === uuid);
+  return i >= 0 ? i + 1 : 1;
+}
+function kaizoStageUuid(n) {
+  return KAIZO_STAGES[Math.max(0, (n || 1) - 1)]?.id;
+}
+function prioToApi(n) {
+  if (n >= 3) return 'high';
+  if (n >= 2) return 'normal';
+  return 'low';
+}
+function prioFromApi(p) {
+  return p === 'high' ? 3 : p === 'normal' ? 2 : 1;
+}
+function lifecycleFromStatus(s) {
+  if (s === 'active') return 'customer';
+  if (s === 'lost') return 'churned';
+  return 'prospect';
+}
+function statusFromLifecycle(s) {
+  if (s === 'customer') return 'active';
+  if (s === 'churned') return 'lost';
+  return 'prospect';
+}
+function actEmoji(type) {
+  const m = { call:'📞', email:'📧', meeting:'📅', task:'✅', note:'🔔', demo:'📋', proposal_sent:'📧', contract_sent:'✍️', whatsapp:'📋', linkedin:'📋' };
+  return m[type] || '📋';
+}
+function actUiStatus(a) {
+  if (a.isDone) return 'done';
+  if (a.dueAt && a.dueAt.slice(0,10) < TODAY) return 'overdue';
+  if (a.dueAt && a.dueAt.slice(0,10) === TODAY) return 'due';
+  return 'planned';
 }
 
-function connLog(msg, color='var(--mu)') {
-  const log = el('conn-log');
-  if(!log) return;
-  log.style.display = 'block';
-  log.innerHTML += `<div style="color:${color}">${new Date().toLocaleTimeString('hu-HU')} · ${msg}</div>`;
-  log.scrollTop = log.scrollHeight;
-}
-
+function loadCfgToForm() {}
+function connLog() {}
 function setConnBadge(state) {
   connBadgeState = state;
   const b = el('conn-badge');
-  if(!b) return;
-  const map = {
-    ok:      ['badge bw', 'conn_ok'],
-    error:   ['badge bl', 'conn_err'],
-    loading: ['badge bq', 'conn_load'],
-    none:    ['badge bdr','conn_none'],
-  };
-  b.className = map[state][0];
-  b.textContent = t(map[state][1]);
+  if (!b) return;
+  b.className = 'badge ' + (state === 'ok' ? 'bw' : 'bdr');
+  b.textContent = state === 'ok' ? '● Kaizo API' : '⚫ Nincs kapcsolat';
 }
 
-/* ── Alap JSON-RPC hívó ── */
-async function odooRPC(endpoint, params) {
-  const resp = await fetch(ODOO_CONFIG.url + endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',  // session cookie
-    body: JSON.stringify({ jsonrpc:'2.0', method:'call', id:1, params }),
+function paintAccountBox(me) {
+  const box = el('kaizo-account-box');
+  const chip = el('trial-chip');
+  if (!me) return;
+  const w = me.workspace || {};
+  const u = me.user || {};
+  const trial = w.trialEndsAt ? new Date(w.trialEndsAt) : null;
+  const days = trial ? Math.ceil((trial.getTime() - Date.now()) / 86400000) : null;
+  if (box) {
+    box.innerHTML = `<strong style="color:var(--tx)">${w.name || ''}</strong><br>${u.email || ''}<br>Csomag: ${w.plan || 'starter'} · ${w.subscriptionStatus || 'none'}` +
+      (days != null ? `<br>Próba: ${days > 0 ? days + ' nap van hátra' : 'lejárt'}` : '') +
+      (w.isDemo ? '<br>Nyilvános demó workspace' : '');
+  }
+  if (chip) {
+    chip.textContent = w.isDemo ? 'DEMÓ' : (days != null && days >= 0 ? 'PRÓBA · ' + days + ' nap' : (w.plan || '').toUpperCase());
+  }
+}
+
+async function kaizoHydrate() {
+  const pipes = await Kaizo.api('/api/pipelines');
+  const list = pipes.data || [];
+  const def = list.find(p => p.isDefault) || list[0];
+  if (!def) throw new Error('Nincs pipeline a workspace-ben.');
+  KAIZO_PIPELINE_ID = def.id;
+  const st = await Kaizo.api('/api/pipelines/' + def.id + '/stages');
+  KAIZO_STAGES = st.data || [];
+  const [companies, deals, acts, members] = await Promise.all([
+    Kaizo.api('/api/companies?limit=100'),
+    Kaizo.api('/api/deals?limit=100'),
+    Kaizo.api('/api/activities?limit=100'),
+    Kaizo.api('/api/auth/members'),
+  ]);
+  KAIZO_MEMBERS = members.data || [];
+  const coById = Object.fromEntries((companies.data || []).map(c => [c.id, c]));
+  const memById = Object.fromEntries(KAIZO_MEMBERS.map(m => [m.id, m]));
+  const dealById = Object.fromEntries((deals.data || []).map(d => [d.id, d]));
+
+  CUST = (companies.data || []).map(c => ({
+    id: c.id,
+    name: c.name,
+    email: c.email || '—',
+    phone: c.phone || '—',
+    city: c.addressCity || '—',
+    revenue: Number(c.annualRevenue) || 0,
+    deals: (deals.data || []).filter(d => d.companyId === c.id).length,
+    status: statusFromLifecycle(c.lifecycleStage),
+    contact: '—',
+    industry: c.industry || 'Egyéb',
+  }));
+
+  LEADS = (deals.data || []).map(d => {
+    const co = coById[d.companyId] || {};
+    const notes = (d.customFields && d.customFields.notes) || '';
+    return {
+      id: d.id,
+      name: d.title,
+      partner_name: co.name || '—',
+      email: co.email || '—',
+      phone: co.phone || '—',
+      stageId: kaizoStageNum(d.stageId),
+      user: (memById[d.ownerId] && memById[d.ownerId].name) || '—',
+      expected_revenue: Number(d.value) || 0,
+      probability: d.probability || 0,
+      priority: prioFromApi(d.priority),
+      date_deadline: d.expectedCloseDate || '',
+      source: d.source || 'Web',
+      notes,
+      companyId: d.companyId,
+      pipelineId: d.pipelineId,
+    };
   });
-  const data = await resp.json();
-  if (data.error) throw new Error(data.error.data?.message || data.error.message);
-  return data.result;
-}
 
-/* ── call_kw shorthand ── */
-async function odooCall(model, method, args=[], kwargs={}) {
-  return odooRPC('/web/dataset/call_kw', { model, method, args, kwargs });
-}
-
-/* ── Bejelentkezés ── */
-async function odooLogin() {
-  const result = await odooRPC('/web/session/authenticate', {
-    db: ODOO_CONFIG.db,
-    login: ODOO_CONFIG.user,
-    password: ODOO_CONFIG.key,
+  ACTS = (acts.data || []).map(a => {
+    const deal = dealById[a.dealId] || {};
+    const co = coById[a.companyId] || {};
+    const due = a.dueAt ? String(a.dueAt).slice(0, 10) : '';
+    return {
+      id: a.id,
+      type: actEmoji(a.type),
+      type_name: a.type,
+      summary: a.subject || '—',
+      lead: deal.title || '—',
+      partner: co.name || '—',
+      user: (memById[a.userId] && memById[a.userId].name) || '—',
+      deadline: due,
+      status: actUiStatus({ isDone: a.isDone, dueAt: a.dueAt }),
+      notes: a.body || '',
+      dealId: a.dealId,
+    };
   });
-  if (!result?.uid) throw new Error(t('login_fail'));
-  ODOO_CONFIG.uid = result.uid;
+
+  TEAM = KAIZO_MEMBERS.map(m => {
+    const owned = LEADS.filter(l => l.user === m.name);
+    const won = owned.filter(l => l.stageId === 5);
+    const lost = owned.filter(l => l.stageId === 6);
+    const revenue = won.reduce((s, l) => s + (l.expected_revenue || 0), 0);
+    return {
+      id: m.id,
+      name: m.name,
+      leads: owned.length,
+      won: won.length,
+      lost: lost.length,
+      winrate: (won.length + lost.length) ? Math.round(won.length / (won.length + lost.length) * 100) : 0,
+      revenue,
+      avg_deal: won.length ? Math.round(revenue / won.length) : 0,
+    };
+  });
+
   ODOO_CONFIG.connected = true;
-  return result.uid;
+  setConnBadge('ok');
 }
 
-/* ── Kapcsolat tesztelése gombra ── */
-async function odooTestConn() {
-  ODOO_CONFIG.url  = el('cfg-url').value.trim().replace(/\/$/, '');
-  ODOO_CONFIG.db   = el('cfg-db').value.trim();
-  ODOO_CONFIG.user = el('cfg-user').value.trim();
-  ODOO_CONFIG.key  = el('cfg-key').value.trim();
-  el('conn-log').innerHTML = '';
-  setConnBadge('loading');
-  connLog(t('conn_connecting') + ODOO_CONFIG.url);
-  try {
-    const uid = await odooLogin();
-    connLog(t('conn_logged') + uid, 'var(--green)');
-    const ver = await odooRPC('/web/webclient/version_info', {});
-    connLog(t('conn_ver') + (ver.server_version||'?'), 'var(--green)');
-    setConnBadge('ok');
-    showToast(t('toast_odoo_ok'));
-  } catch(e) {
-    connLog('✗ Hiba: ' + e.message, 'var(--red)');
-    setConnBadge('error');
-  }
-}
-
-/* ── Kapcsolódás + adatok betöltése ── */
-async function odooConnect() {
-  ODOO_CONFIG.url  = el('cfg-url').value.trim().replace(/\/$/, '');
-  ODOO_CONFIG.db   = el('cfg-db').value.trim();
-  ODOO_CONFIG.user = el('cfg-user').value.trim();
-  ODOO_CONFIG.key  = el('cfg-key').value.trim();
-  // Mentés localStorage-ba (kulcs kivételével)
-  localStorage.setItem('odoo_url',  ODOO_CONFIG.url);
-  localStorage.setItem('odoo_db',   ODOO_CONFIG.db);
-  localStorage.setItem('odoo_user', ODOO_CONFIG.user);
-
-  el('conn-log').innerHTML = '';
-  setConnBadge('loading');
-  try {
-    await odooLogin();
-    connLog(t('conn_login_ok'), 'var(--green)');
-    setConnBadge('ok');
-    await odooLoadAll();
-    showToast(t('toast_odoo_load'));
-  } catch(e) {
-    connLog('✗ ' + e.message, 'var(--red)');
-    setConnBadge('error');
-    showToast(t('toast_odoo_demo'));
-  }
-}
-
-/* ── Összes adat betöltése Odoo-ból ── */
-async function odooLoadAll() {
-  connLog(t('conn_loading_leads'));
-  await odooLoadLeads();
-  connLog(t('conn_loading_cust'));
-  await odooLoadCustomers();
-  connLog(t('conn_loading_act'));
-  await odooLoadActivities();
-  connLog(t('conn_all_loaded'), 'var(--green)');
-  renderPipeline(); renderLeads(); renderCust(); renderActs();
-}
-
-/* ── crm.lead betöltése ── */
-async function odooLoadLeads() {
-  // Odoo: crm.lead.search_read([['active','=',true]], fields, 0, 100)
-  const records = await odooCall('crm.lead', 'search_read',
-    [[['active','=',true]]],
-    { fields: ['name','partner_id','partner_name','email_from','phone',
-               'stage_id','user_id','expected_revenue','probability',
-               'priority','date_deadline','type','team_id'],
-      limit: 200 }
-  );
-  LEADS = records.map(r => ({
-    id:               r.id,
-    name:             r.name,
-    partner_name:     r.partner_id?.[1] || r.partner_name || '—',
-    email:            r.email_from || '—',
-    phone:            r.phone || '—',
-    stageId:          stageIdFromHuName(r.stage_id?.[1] || 'Új Lead'),
-    stage_id:         r.stage_id?.[0],
-    user:             r.user_id?.[1] || '—',
-    user_id:          r.user_id?.[0],
-    expected_revenue: r.expected_revenue || 0,
-    probability:      Math.round(r.probability || 0),
-    priority:         parseInt(r.priority || 0),
-    date_deadline:    r.date_deadline || '',
-    source:           '—',
-    notes:            '',
-  }));
-  connLog(t('conn_leads_loaded') + LEADS.length + t('conn_lead_word'), 'var(--green)');
-}
-
-/* ── res.partner (ügyfelek) betöltése ── */
-async function odooLoadCustomers() {
-  const records = await odooCall('res.partner', 'search_read',
-    [[['customer_rank','>',0],['is_company','=',true]]],
-    { fields: ['name','email','phone','city','commercial_partner_id'], limit: 200 }
-  );
-  CUST = records.map(r => ({
-    id: r.id, name: r.name,
-    email: r.email||'—', phone: r.phone||'—', city: r.city||'—',
-    revenue: 0, deals: 0, status: 'active', contact: '—', industry: '—',
-  }));
-}
-
-/* ── mail.activity betöltése ── */
-async function odooLoadActivities() {
-  const records = await odooCall('mail.activity', 'search_read',
-    [[['res_model','=','crm.lead']]],
-    { fields: ['summary','activity_type_id','res_id','res_name',
-               'user_id','date_deadline','state','note'], limit: 200 }
-  );
-  ACTS = records.map(r => ({
-    id: r.id,
-    type: activityEmoji(r.activity_type_id?.[1]),
-    type_name: r.activity_type_id?.[1] || '—',
-    summary: r.summary || r.activity_type_id?.[1] || '—',
-    lead: r.res_name || '—',
-    partner: '—',
-    user: r.user_id?.[1] || '—',
-    deadline: r.date_deadline || '—',
-    status: r.state === 'overdue' ? 'overdue' : r.state === 'today' ? 'due' : 'planned',
-    notes: r.note || '',
-  }));
-}
-
-function activityEmoji(typeName) {
-  if (!typeName) return '📋';
-  const t = typeName.toLowerCase();
-  if (t.includes('hívás') || t.includes('call'))    return '📞';
-  if (t.includes('email'))                           return '📧';
-  if (t.includes('meeting') || t.includes('tárgy')) return '📅';
-  if (t.includes('aláír') || t.includes('sign'))    return '✍️';
-  if (t.includes('emlékez'))                         return '🔔';
-  return '✅';
-}
-
-/* ── crm.lead MENTÉSE (create) ── */
-async function odooCreateLead(values) {
-  if (!ODOO_CONFIG.connected) {
-    // Demo mód: lokálisan adjuk hozzá
-    const newId = Math.max(...LEADS.map(l=>l.id), 0) + 1;
-    LEADS.push({ id: newId, source:'—', notes:'', ...values });
-    return newId;
-  }
-  // Odoo: crm.lead.create({name, partner_id, stage_id, expected_revenue, ...})
-  const id = await odooCall('crm.lead', 'create', [values]);
-  return id;
-}
-
-/* ── crm.lead FÁZIS MÓDOSÍTÁSA (drag & drop) ── */
 async function odooUpdateLeadStage(leadId, stageIdNum) {
-  if (!ODOO_CONFIG.connected) return;
-  const stageHuName = STAGE_ODOO_HU[stageIdNum - 1];
-  if (!stageHuName) return;
-  try {
-    const stages = await odooCall('crm.stage', 'search_read',
-      [[['name','=',stageHuName]]], { fields: ['id','name'], limit:1 });
-    if (!stages.length) throw new Error('Stage: ' + stageHuName);
-    await odooCall('crm.lead', 'write', [[leadId], { stage_id: stages[0].id }]);
-  } catch(e) {
-    connLog(t('conn_stage_err') + e.message, 'var(--red)');
-  }
+  const uuid = kaizoStageUuid(stageIdNum);
+  if (!uuid) return;
+  await Kaizo.api('/api/deals/' + leadId + '/stage', { method: 'PUT', body: { stage_id: uuid } });
 }
 
-/* ── res.partner MENTÉSE ── */
+async function odooCreateLead(values) {
+  const company = CUST.find(c => c.name === values.partner_name);
+  const created = await Kaizo.api('/api/deals', {
+    method: 'POST',
+    body: {
+      title: values.name,
+      pipelineId: KAIZO_PIPELINE_ID,
+      stageId: kaizoStageUuid(values.stageId) || kaizoStageUuid(1),
+      companyId: company?.id,
+      value: values.expected_revenue || 0,
+      probability: values.probability || 0,
+      expectedCloseDate: values.date_deadline || undefined,
+      source: values.source || 'Web',
+      priority: prioToApi(values.priority || 0),
+      customFields: { notes: values.notes || '' },
+    },
+  });
+  values.id = created.id;
+  values.companyId = created.companyId;
+  LEADS.push(values);
+  return created.id;
+}
+
 async function odooCreateCustomer(values) {
-  if (!ODOO_CONFIG.connected) {
-    const newId = Math.max(...CUST.map(c=>c.id), 0) + 1;
-    CUST.push({ id: newId, revenue:0, deals:0, ...values });
-    return newId;
-  }
-  return await odooCall('res.partner', 'create', [{ ...values, customer_rank: 1 }]);
+  const created = await Kaizo.api('/api/companies', {
+    method: 'POST',
+    body: {
+      name: values.name,
+      email: values.email && values.email !== '—' ? values.email : undefined,
+      phone: values.phone && values.phone !== '—' ? values.phone : undefined,
+      addressCity: values.city && values.city !== '—' ? values.city : undefined,
+      industry: values.industry,
+      lifecycleStage: lifecycleFromStatus(values.status || 'prospect'),
+    },
+  });
+  return created.id;
 }
 
-/* ── mail.activity MENTÉSE ── */
 async function odooCreateActivity(values) {
-  if (!ODOO_CONFIG.connected) {
-    const newId = Math.max(...ACTS.map(a=>a.id), 0) + 1;
-    ACTS.push({ id: newId, ...values });
-    return newId;
+  const typeMap = { '📞':'call', '📧':'email', '📅':'meeting', '✍️':'contract_sent', '🔔':'note', '✅':'task' };
+  const lead = LEADS.find(l => l.name === values.lead);
+  const company = CUST.find(c => c.name === values.partner);
+  const created = await Kaizo.api('/api/activities', {
+    method: 'POST',
+    body: {
+      type: typeMap[values.type] || 'task',
+      subject: values.summary,
+      body: values.notes || '',
+      dealId: lead?.id,
+      companyId: company?.id,
+      dueAt: values.deadline ? new Date(values.deadline + 'T09:00:00').toISOString() : undefined,
+    },
+  });
+  values.id = created.id;
+  ACTS.push(values);
+  return created.id;
+}
+
+async function kaizoUpgrade(plan) {
+  try {
+    const s = await Kaizo.api('/api/billing/checkout', { method: 'POST', body: { plan } });
+    if (s.url) location.href = s.url;
+  } catch (e) {
+    showToast(e.message || 'Stripe nincs beállítva ezen a környezeten.');
   }
-  return await odooCall('mail.activity', 'create', [values]);
+}
+async function kaizoBillingPortal() {
+  try {
+    const s = await Kaizo.api('/api/billing/portal', { method: 'POST', body: {} });
+    if (s.url) location.href = s.url;
+  } catch (e) {
+    showToast(e.message || 'Nincs Stripe-ügyfél.');
+  }
+}
+async function kaizoLogout() {
+  await Kaizo.logout();
+  location.href = 'kaizo-auth.html?next=kaizo-crm.html';
 }
 
 /* ── Formok összegyűjt & ment ── */
@@ -1716,8 +1683,7 @@ async function saveNewLead() {
   try {
     const newId = await odooCreateLead(values);
     values.id = newId;
-    if (ODOO_CONFIG.connected) LEADS.push(values);
-    showToast(t('toast_saved_lead') + (ODOO_CONFIG.connected ? ' → Odoo #'+newId : ' (demo)'));
+    showToast(t('toast_saved_lead'));
     renderPipeline(); renderLeads();
     navBack();
   } catch(e) {
@@ -1745,7 +1711,7 @@ async function saveNewCustomer() {
     const newId = await odooCreateCustomer(values);
     values.id = newId; values.revenue = 0; values.deals = 0;
     if (ODOO_CONFIG.connected) CUST.push(values);
-    showToast(t('toast_saved_cust') + (ODOO_CONFIG.connected ? ' → Odoo #'+newId : ' (demo)'));
+    showToast(t('toast_saved_cust'));
     renderCust();
     navBack();
   } catch(e) {
@@ -1781,8 +1747,7 @@ async function saveNewActivity() {
   try {
     const newId = await odooCreateActivity(values);
     values.id = newId;
-    if (ODOO_CONFIG.connected) ACTS.push(values);
-    showToast(t('toast_saved_act') + (ODOO_CONFIG.connected ? ' → Odoo #'+newId : ' (demo)'));
+    showToast(t('toast_saved_act'));
     renderActs();
     navBack();
   } catch(e) {
@@ -1833,14 +1798,25 @@ function toggleTheme(){
 
 /* ══ INIT ══ */
 document.documentElement.lang = LANG === 'en' ? 'en' : 'hu';
-loadCfgToForm();
-setConnBadge('none');
 applyStaticI18n();
 i18nStageSelect();
 document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === LANG));
 el('tbTitle').textContent = t(PAGE_KEY[currentNavPage]);
 renderPipeline(); renderCust(); renderLeads(); renderActs(); renderTeam(); renderFunnel();
 applyPeriod('Q1');
+(async () => {
+  try {
+    const me = await Kaizo.requireAuth('kaizo-crm.html');
+    if (!me) return;
+    paintAccountBox(me);
+    await kaizoHydrate();
+    renderPipeline(); renderCust(); renderLeads(); renderActs(); renderTeam(); renderFunnel();
+    applyPeriod('Q1');
+  } catch (e) {
+    setConnBadge('none');
+    showToast((e && e.message) || 'API hiba');
+  }
+})();
 </script>
 </body>
 </html>

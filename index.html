@@ -2,6 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
+<meta name="kaizo-api-base" content="https://app.kaizo.hu">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Kaizo — Robots · CRM · ERP Integrálva</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -819,7 +820,8 @@
         <li><a href="#robots" data-hu="Robotok" data-en="Robots">Robotok</a></li>
         <li><a href="#crm">CRM</a></li>
         <li><a href="#erp">ERP</a></li>
-        <li><a href="#demo" data-hu="Demo" data-en="Demo">Demo</a></li>
+        <li><a href="#demo" data-hu="Próba" data-en="Trial">Próba</a></li>
+        <li><a href="kaizo-auth.html" data-hu="Belépés" data-en="Log in">Belépés</a></li>
         <li><a href="#contact" data-hu="Kapcsolat" data-en="Contact">Kapcsolat</a></li>
         <li><a href="/app/login.html" data-hu="Belépés" data-en="Sign in">Belépés</a></li>
       </ul>
@@ -847,9 +849,9 @@
       <span data-hu="Integrálva" data-en="Integrated">Integrálva</span>
     </p>
     <div class="hero-cta">
-      <a href="#demo" class="btn btn-cyan"
-         data-hu="Fedezd fel a platformot"
-         data-en="Explore the Platform">Fedezd fel a platformot</a>
+      <a href="kaizo-auth.html?tab=register" class="btn btn-cyan"
+         data-hu="Ingyenes 14 napos próba"
+         data-en="Free 14-day trial">Ingyenes 14 napos próba</a>
     </div>
     <div class="scroll-hint">
       <span data-hu="Görgess" data-en="Scroll">Görgess</span>
@@ -987,12 +989,12 @@
         Próbáld ki élőben.
       </h2>
       <p class="section-body reveal d2" style="text-align:center;max-width:620px;margin:0 auto"
-         data-hu="CRM és ERP: demó példaadatokkal. AI ügynökök: hang + gépelés külön oldalon (új lap), háttér-API-val — Chrome és mikrofon ajánlott."
-         data-en="CRM & ERP: sample-data demos. AI agents (voice + typing) open on a separate page (new tab) with the hosted API — Chrome and microphone recommended.">
-        CRM és ERP: demó példaadatokkal. AI ügynökök: hang + gépelés külön oldalon (új lap), háttér-API-val — Chrome és mikrofon ajánlott.
+         data-hu="CRM és ERP: saját fiók 14 napig ingyen, vagy közös demó egy kattintással. AI ügynökök külön oldalon — Chrome és mikrofon ajánlott."
+         data-en="CRM & ERP: your own 14-day trial, or a shared demo in one click. AI agents on a separate page — Chrome and microphone recommended.">
+        CRM és ERP: saját fiók 14 napig ingyen, vagy közös demó egy kattintással. AI ügynökök külön oldalon — Chrome és mikrofon ajánlott.
       </p>
       <div class="demo-cards reveal d3">
-        <a class="demo-card" href="kaizo-crm.html" target="_blank">
+        <a class="demo-card" href="kaizo-auth.html?demo=1&next=kaizo-crm.html">
           <div class="demo-card-icon">👥</div>
           <div>
             <div class="demo-card-title" data-hu="CRM Dashboard" data-en="CRM Dashboard">CRM Dashboard</div>
@@ -1005,7 +1007,7 @@
           </p>
           <span class="demo-card-cta" data-hu="CRM megnyitása" data-en="Open CRM">CRM megnyitása</span>
         </a>
-        <a class="demo-card" href="kaizo-erp.html" target="_blank">
+        <a class="demo-card" href="kaizo-auth.html?demo=1&next=kaizo-erp.html">
           <div class="demo-card-icon">📊</div>
           <div>
             <div class="demo-card-title" data-hu="ERP Dashboard" data-en="ERP Dashboard">ERP Dashboard</div>

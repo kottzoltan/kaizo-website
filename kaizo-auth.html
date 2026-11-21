@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="kaizo-api-base" content="https://app.kaizo.hu">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaizo — Belépés</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="kaizo-api.js"></script>
+<style>
+  :root { --bg:#00000c; --white:#f0efed; --dim:rgba(240,239,237,.42); --cyan:#29acd9; --card:rgba(255,255,255,.04); --bd:rgba(255,255,255,.12); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { min-height:100vh; background:var(--bg); color:var(--white); font-family:'DM Sans',sans-serif; font-weight:300; display:flex; align-items:center; justify-content:center; padding:2rem 1.2rem; }
+  .wrap { width:100%; max-width:420px; }
+  h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; margin:.4rem 0 1.4rem; }
+  a { color:var(--cyan); text-decoration:none; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:20px; padding:1.6rem; }
+  label { display:block; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin:0 0 .35rem; }
+  input { width:100%; background:rgba(0,0,0,.35); border:1px solid var(--bd); border-radius:12px; padding:.7rem .85rem; color:var(--white); font-family:inherit; font-size:.95rem; margin-bottom:.9rem; outline:none; }
+  input:focus { border-color:var(--cyan); }
+  .btn { width:100%; border:0; border-radius:100px; padding:.8rem 1rem; font-family:'Syne',sans-serif; font-weight:700; cursor:pointer; font-size:.95rem; }
+  .btn-cyan { background:var(--cyan); color:#001018; margin-top:.2rem; }
+  .btn-ghost { background:transparent; color:var(--white); border:1px solid var(--bd); margin-top:.7rem; }
+  .tabs { display:flex; gap:.5rem; margin-bottom:1.1rem; }
+  .tab { flex:1; text-align:center; padding:.45rem; border-radius:100px; border:1px solid var(--bd); color:var(--dim); cursor:pointer; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; }
+  .tab.on { color:var(--white); border-color:var(--cyan); }
+  .err { color:#ff7b7b; font-size:.82rem; min-height:1.2rem; margin-bottom:.5rem; }
+  .hint { color:var(--dim); font-size:.8rem; margin-top:1rem; line-height:1.5; }
+  .ok { color:#7dffb3; font-size:.82rem; margin-bottom:.5rem; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p style="letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;color:var(--dim)">Kaizo CRM · ERP</p>
+    <h1 id="title">Belépés</h1>
+    <div class="card">
+      <div class="tabs">
+        <div class="tab on" id="tab-login" onclick="showTab('login')">Belépés</div>
+        <div class="tab" id="tab-register" onclick="showTab('register')">Ingyenes próba</div>
+      </div>
+      <div id="msg" class="err"></div>
+      <form id="form-login" onsubmit="return onLogin(event)">
+        <label>E-mail</label>
+        <input name="email" type="email" required autocomplete="username" placeholder="te@ceged.hu">
+        <label>Jelszó</label>
+        <input name="password" type="password" required autocomplete="current-password">
+        <button class="btn btn-cyan" type="submit">Belépés</button>
+      </form>
+      <form id="form-register" class="hidden" onsubmit="return onRegister(event)">
+        <label>Neved</label>
+        <input name="name" type="text" required autocomplete="name" placeholder="Kiss Anna">
+        <label>Cégnév</label>
+        <input name="companyName" type="text" required placeholder="Példa Kft.">
+        <label>E-mail</label>
+        <input name="email" type="email" required autocomplete="email">
+        <label>Jelszó (min. 12 karakter)</label>
+        <input name="password" type="password" required minlength="12" autocomplete="new-password">
+        <button class="btn btn-cyan" type="submit">14 napos próba indítása</button>
+      </form>
+      <button class="btn btn-ghost" type="button" onclick="onDemo()">Közös demó kipróbálása</button>
+      <p class="hint">A saját próba izolált workspace-t hoz létre példaadatokkal. A közös demó egy megosztott fiók — ideális gyors körbenézéshez.</p>
+    </div>
+    <p class="hint" style="text-align:center"><a href="index.html">← Vissza a kaizo.hu-ra</a></p>
+  </div>
+<script>
+const params = new URLSearchParams(location.search);
+const next = params.get('next') || 'kaizo-crm.html';
+
+function showTab(name) {
+  document.getElementById('form-login').classList.toggle('hidden', name !== 'login');
+  document.getElementById('form-register').classList.toggle('hidden', name !== 'register');
+  document.getElementById('tab-login').classList.toggle('on', name === 'login');
+  document.getElementById('tab-register').classList.toggle('on', name === 'register');
+  document.getElementById('title').textContent = name === 'register' ? 'Ingyenes próba' : 'Belépés';
+  document.getElementById('msg').textContent = '';
+}
+
+function goApp() { location.href = next; }
+function showErr(e) {
+  const el = document.getElementById('msg');
+  el.className = 'err';
+  el.textContent = (e && e.message) || 'Hiba történt.';
+}
+
+async function onLogin(ev) {
+  ev.preventDefault();
+  const fd = new FormData(ev.target);
+  try {
+    await Kaizo.login(String(fd.get('email')), String(fd.get('password')));
+    goApp();
+  } catch (e) { showErr(e); }
+  return false;
+}
+
+async function onRegister(ev) {
+  ev.preventDefault();
+  const fd = new FormData(ev.target);
+  try {
+    await Kaizo.register({
+      name: String(fd.get('name')),
+      companyName: String(fd.get('companyName')),
+      email: String(fd.get('email')),
+      password: String(fd.get('password')),
+    });
+    goApp();
+  } catch (e) { showErr(e); }
+  return false;
+}
+
+async function onDemo() {
+  try {
+    await Kaizo.demo();
+    goApp();
+  } catch (e) { showErr(e); }
+}
+
+if (params.get('tab') === 'register') showTab('register');
+if (params.get('billing') === 'success') {
+  const el = document.getElementById('msg');
+  el.className = 'ok';
+  el.textContent = 'Előfizetés rendben. Lépj be a fiókodba.';
+}
+if (params.get('demo') === '1') onDemo();
+</script>
+</body>
+</html>
