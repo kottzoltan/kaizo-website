@@ -143,6 +143,22 @@
     }
   }
 
+  /** Token nélkül null; érvénytelen session esetén töröl és null (nincs redirect). */
+  async function optionalAuth() {
+    if (!getToken()) return null;
+    try {
+      const me = await api("/api/auth/me");
+      setSession({ user: me.user, workspace: me.workspace });
+      return me;
+    } catch (e) {
+      if (e.status === 401) {
+        clearSession();
+        return null;
+      }
+      throw e;
+    }
+  }
+
   async function login(email, password) {
     const data = await api("/api/auth/login", { method: "POST", body: { email, password } });
     setSession(data);
@@ -182,6 +198,7 @@
     currentUser,
     currentWorkspace,
     requireAuth,
+    optionalAuth,
     login,
     register,
     demo,

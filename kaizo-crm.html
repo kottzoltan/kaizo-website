@@ -1405,7 +1405,8 @@ function setStars(n) {
    KAIZO API RÉTEG
 ══════════════════════════════════════════════════════ */
 
-let ODOO_CONFIG = { connected: true };
+let ODOO_CONFIG = { connected: false };
+let KAIZO_LIVE = false; // true = bejelentkezett API session; false = lokális példaadat demó
 let KAIZO_PIPELINE_ID = null;
 let KAIZO_STAGES = [];
 let KAIZO_MEMBERS = [];
@@ -1452,14 +1453,30 @@ function setConnBadge(state) {
   connBadgeState = state;
   const b = el('conn-badge');
   if (!b) return;
-  b.className = 'badge ' + (state === 'ok' ? 'bw' : 'bdr');
-  b.textContent = state === 'ok' ? '● Kaizo API' : '⚫ Nincs kapcsolat';
+  b.className = 'badge ' + (state === 'ok' || state === 'demo' ? 'bw' : 'bdr');
+  b.textContent = state === 'ok' ? '● Kaizo API' : state === 'demo' ? '● Interaktív demó' : '⚫ Nincs kapcsolat';
+}
+
+function paintGuestDemoBox() {
+  const box = el('kaizo-account-box');
+  const chip = el('trial-chip');
+  if (box) {
+    box.innerHTML = `<strong style="color:var(--tx)">Interaktív demó</strong><br>Lokális példaadatok — belépés nélkül is kattintható.<br>` +
+      `<a href="kaizo-auth.html?tab=register&next=kaizo-crm.html" style="color:var(--cyan)">14 napos próba</a> · ` +
+      `<a href="kaizo-auth.html?next=kaizo-crm.html" style="color:var(--cyan)">Belépés</a> · ` +
+      `<a href="kaizo-auth.html?demo=1&next=kaizo-crm.html" style="color:var(--cyan)">Közös demó fiók</a>`;
+  }
+  if (chip) chip.textContent = 'DEMÓ';
+  setConnBadge('demo');
 }
 
 function paintAccountBox(me) {
   const box = el('kaizo-account-box');
   const chip = el('trial-chip');
-  if (!me) return;
+  if (!me) {
+    paintGuestDemoBox();
+    return;
+  }
   const w = me.workspace || {};
   const u = me.user || {};
   const trial = w.trialEndsAt ? new Date(w.trialEndsAt) : null;
@@ -1565,16 +1582,23 @@ async function kaizoHydrate() {
   });
 
   ODOO_CONFIG.connected = true;
+  KAIZO_LIVE = true;
   setConnBadge('ok');
 }
 
 async function odooUpdateLeadStage(leadId, stageIdNum) {
+  if (!KAIZO_LIVE) return; // lokális demó: a DnD már frissítette a LEADS tömböt
   const uuid = kaizoStageUuid(stageIdNum);
   if (!uuid) return;
   await Kaizo.api('/api/deals/' + leadId + '/stage', { method: 'PUT', body: { stage_id: uuid } });
 }
 
 async function odooCreateLead(values) {
+  if (!KAIZO_LIVE) {
+    const newId = Math.max(0, ...LEADS.map(l => Number(l.id) || 0)) + 1;
+    LEADS.push({ id: newId, source: '—', notes: '', ...values });
+    return newId;
+  }
   const company = CUST.find(c => c.name === values.partner_name);
   const created = await Kaizo.api('/api/deals', {
     method: 'POST',
@@ -1598,6 +1622,11 @@ async function odooCreateLead(values) {
 }
 
 async function odooCreateCustomer(values) {
+  if (!KAIZO_LIVE) {
+    const newId = Math.max(0, ...CUST.map(c => Number(c.id) || 0)) + 1;
+    CUST.push({ id: newId, revenue: 0, deals: 0, ...values });
+    return newId;
+  }
   const created = await Kaizo.api('/api/companies', {
     method: 'POST',
     body: {
@@ -1613,6 +1642,11 @@ async function odooCreateCustomer(values) {
 }
 
 async function odooCreateActivity(values) {
+  if (!KAIZO_LIVE) {
+    const newId = Math.max(0, ...ACTS.map(a => Number(a.id) || 0)) + 1;
+    ACTS.push({ id: newId, ...values });
+    return newId;
+  }
   const typeMap = { '📞':'call', '📧':'email', '📅':'meeting', '✍️':'contract_sent', '🔔':'note', '✅':'task' };
   const lead = LEADS.find(l => l.name === values.lead);
   const company = CUST.find(c => c.name === values.partner);
@@ -1711,7 +1745,7 @@ async function saveNewCustomer() {
   try {
     const newId = await odooCreateCustomer(values);
     values.id = newId; values.revenue = 0; values.deals = 0;
-    if (ODOO_CONFIG.connected) CUST.push(values);
+    if (KAIZO_LIVE) CUST.push(values);
     showToast(t('toast_saved_cust'));
     renderCust();
     navBack();
@@ -1807,15 +1841,19 @@ renderPipeline(); renderCust(); renderLeads(); renderActs(); renderTeam(); rende
 applyPeriod('Q1');
 (async () => {
   try {
-    const me = await Kaizo.requireAuth('kaizo-crm.html');
-    if (!me) return;
+    const me = await Kaizo.optionalAuth();
+    if (!me) {
+      paintGuestDemoBox();
+      return;
+    }
     paintAccountBox(me);
     await kaizoHydrate();
     renderPipeline(); renderCust(); renderLeads(); renderActs(); renderTeam(); renderFunnel();
     applyPeriod('Q1');
   } catch (e) {
-    setConnBadge('none');
-    showToast((e && e.message) || 'API hiba');
+    // API nem elérhető: marad a lokális példaadat demó
+    paintGuestDemoBox();
+    showToast((e && e.message) || 'API hiba — demó mód');
   }
 })();
 </script>

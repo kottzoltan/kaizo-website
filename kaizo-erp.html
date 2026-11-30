@@ -1961,10 +1961,22 @@ async function kaizoLogout() {
   location.href = 'kaizo-auth.html?next=kaizo-erp.html';
 }
 
+function paintGuestDemoBoxErp() {
+  const box = el('kaizo-account-box');
+  if (!box) return;
+  box.innerHTML = `<strong style="color:var(--tx)">Interaktív demó</strong><br>Lokális példaadatok — belépés nélkül is kattintható.<br>` +
+    `<a href="kaizo-auth.html?tab=register&next=kaizo-erp.html" style="color:var(--cyan)">14 napos próba</a> · ` +
+    `<a href="kaizo-auth.html?next=kaizo-erp.html" style="color:var(--cyan)">Belépés</a> · ` +
+    `<a href="kaizo-auth.html?demo=1&next=kaizo-erp.html" style="color:var(--cyan)">Közös demó fiók</a>`;
+}
+
 (async () => {
   try {
-    const me = await Kaizo.requireAuth('kaizo-erp.html');
-    if (!me) return;
+    const me = await Kaizo.optionalAuth();
+    if (!me) {
+      paintGuestDemoBoxErp();
+      return;
+    }
     const box = el('kaizo-account-box');
     if (box && me.workspace) {
       box.innerHTML = `<strong style="color:var(--tx)">${me.workspace.name}</strong><br>${me.user.email}<br>Csomag: ${me.workspace.plan}`;
@@ -1973,6 +1985,7 @@ async function kaizoLogout() {
     renderOI(); renderPay();
   } catch (e) {
     console.error(e);
+    paintGuestDemoBoxErp();
   }
 })();
 </script>
