@@ -393,6 +393,126 @@
     50%      { opacity: 0.85; }
   }
 
+
+  /* ── MAGYAR FOLYAMAT / KÉPESSÉGEK ── */
+  .flow-section {
+    padding: 14vh 10vw;
+    position: relative;
+  }
+  .flow-section::before {
+    content: '';
+    position: absolute;
+    inset: 10% 0 auto;
+    height: 55%;
+    background:
+      radial-gradient(ellipse 55% 70% at 15% 40%, rgba(41,172,217,0.08), transparent 70%),
+      radial-gradient(ellipse 40% 50% at 85% 60%, rgba(240,239,237,0.03), transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .flow-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .flow-rail {
+    margin-top: 3.2rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .flow-rail::before {
+    content: '';
+    position: absolute;
+    top: 1.05rem;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(41,172,217,0.35), transparent);
+  }
+  .flow-step {
+    text-align: center;
+    padding: 0 0.6rem;
+    position: relative;
+  }
+  .flow-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    margin: 0 auto 1.1rem;
+    box-shadow: 0 0 0 6px rgba(41,172,217,0.12);
+    position: relative;
+    z-index: 1;
+  }
+  .flow-step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.45rem;
+    letter-spacing: -0.01em;
+  }
+  .flow-step p {
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--dim);
+  }
+  .cap-strip {
+    margin-top: 3.8rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem 3rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 2.4rem;
+  }
+  .cap-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem 1.1rem;
+    align-items: start;
+  }
+  .cap-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    padding-top: 0.2rem;
+    white-space: nowrap;
+  }
+  .cap-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  .cap-item p {
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--dim);
+  }
+  .flow-cta {
+    margin-top: 2.8rem;
+  }
+  @media (max-width: 900px) {
+    .flow-rail {
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+    .flow-rail::before { display: none; }
+    .flow-step { text-align: left; display: grid; grid-template-columns: 10px 1fr; gap: 0 1rem; align-items: start; }
+    .flow-dot { margin: 0.35rem 0 0; grid-row: 1 / span 2; }
+    .cap-strip { grid-template-columns: 1fr; gap: 1.5rem; }
+    .flow-section {
+      padding-left: clamp(1rem, 5vw, 2.5rem);
+      padding-right: clamp(1rem, 5vw, 2.5rem);
+    }
+  }
+
   /* ── DEMO SZEKCIÓ ── */
   .demo-section {
     padding: 14vh 10vw;
@@ -448,6 +568,7 @@
     }
     .section.flip .section-inner { direction: ltr; }
     .stats-section,
+    .flow-section,
     .demo-section,
     .contact-section {
       padding-left: clamp(1rem, 5vw, 2.5rem);
@@ -819,6 +940,7 @@
       <ul class="nav-links">
         <li><a href="#robots" data-hu="Robotok" data-en="Robots">Robotok</a></li>
         <li><a href="#crm">CRM</a></li>
+        <li><a href="#folyamat" data-hu="Folyamat" data-en="Flow">Folyamat</a></li>
         <li><a href="#erp">ERP</a></li>
         <li><a href="#demo" data-hu="Próba" data-en="Trial">Próba</a></li>
         <li><a href="kaizo-auth.html" data-hu="Belépés" data-en="Log in">Belépés</a></li>
@@ -904,25 +1026,125 @@
           CRM, amely a kezed<br><em>alá dolgozik.</em>
         </h2>
         <p class="section-body reveal d2"
-           data-hu="Nem a rendszerhez alkalmazkodsz — a rendszer alkalmazkodik hozzád. A Kaizo CRM a valódi értékesítői munkára épül: gyors rögzítés, átlátható pipeline, és minden információ ott, ahol éppen szükséged van rá."
-           data-en="You don’t bend to the system — the system bends to you. Kaizo CRM is built for real sales work: fast capture, a clear pipeline, and every detail right where you need it.">
-          Nem a rendszerhez alkalmazkodsz — a rendszer alkalmazkodik hozzád. A Kaizo CRM a valódi értékesítői munkára épül: gyors rögzítés, átlátható pipeline, és minden információ ott, ahol éppen szükséged van rá.
+           data-hu="Magyar KKV folyamatra épül: lead, ajánlat, CollectSign e-aláírás, majd díjbekérő és számla a meglévő számlázódon keresztül — Számlázz.hu, Billingo, NAV Online Számla szinkronnal. Nem Excel-szigetek, nem külföldi sablon magyarítva."
+           data-en="Built for Hungarian SME workflows: lead, quote, CollectSign e-signature, then deposit request and invoice via your existing billing tools — Számlázz.hu, Billingo, NAV Online Invoice sync. Not spreadsheet islands, not a foreign template with Hungarian labels.">
+          Magyar KKV folyamatra épül: lead, ajánlat, CollectSign e-aláírás, majd díjbekérő és számla a meglévő számlázódon keresztül — Számlázz.hu, Billingo, NAV Online Számla szinkronnal. Nem Excel-szigetek, nem külföldi sablon magyarítva.
         </p>
       </div>
       <div class="reveal d3">
         <div class="feature-card">
-          <span class="feature-icon">⚡</span>
-          <h3 data-hu="Prediktív lead pontozás" data-en="Predictive Lead Scoring">Prediktív lead pontozás</h3>
-          <p data-hu="Az AI valódi konverziós valószínűség alapján rangsorolja a pipeline-odat — nem megérzések alapján."
-             data-en="AI ranks your pipeline by real conversion likelihood — not gut feeling.">
-            Az AI valódi konverziós valószínűség alapján rangsorolja a pipeline-odat — nem megérzések alapján.
+          <span class="feature-icon">✍️</span>
+          <h3 data-hu="CollectSign a szerződésnél" data-en="CollectSign at contract">CollectSign a szerződésnél</h3>
+          <p data-hu="Ajánlatból szerződés, böngészős e-aláírás, időbélyeg — az aláírt példány a Kaizo dokumentumtárában marad. A számla a te számlázódból indul, a státusz visszajön."
+             data-en="Quote to contract, browser e-sign with timestamp — signed copies stay in Kaizo’s document store. Invoices start from your billing tool; status syncs back.">
+            Ajánlatból szerződés, böngészős e-aláírás, időbélyeg — az aláírt példány a Kaizo dokumentumtárában marad. A számla a te számlázódból indul, a státusz visszajön.
           </p>
         </div>
       </div>
     </div>
   </section>
 
+  
   <div class="divider"></div>
+
+  <section class="flow-section" id="folyamat">
+    <div class="flow-inner">
+      <p class="section-number reveal"
+         data-hu="02b — Magyar ügyvitel" data-en="02b — Hungarian ops">
+        02b — Magyar ügyvitel
+      </p>
+      <h2 class="section-title reveal d1"
+          data-hu="Ajánlattól a befizetésig<br><em>egy folyamban.</em>"
+          data-en="From quote to payment<br><em>in one flow.</em>">
+        Ajánlattól a befizetésig<br><em>egy folyamban.</em>
+      </h2>
+      <p class="section-body reveal d2" style="max-width:560px"
+         data-hu="Éles ügyviteli gyakorlatból általánosítottuk a Kaizót: pipeline, 360°-os ügyféladatlap, projektek mérföldkövekkel, marketingautomatizmusok és AI ügynökök — EU hostinggal, a Pannon Signum fejlesztésében."
+         data-en="Kaizo generalizes proven operational practice: pipeline, 360° account view, projects with milestones, marketing automations and AI agents — EU hosting, built by Pannon Signum.">
+        Éles ügyviteli gyakorlatból általánosítottuk a Kaizót: pipeline, 360°-os ügyféladatlap, projektek mérföldkövekkel, marketingautomatizmusok és AI ügynökök — EU hostinggal, a Pannon Signum fejlesztésében.
+      </p>
+
+      <div class="flow-rail reveal d2">
+        <div class="flow-step">
+          <div class="flow-dot"></div>
+          <h3 data-hu="Lead &amp; pipeline" data-en="Lead &amp; pipeline">Lead &amp; pipeline</h3>
+          <p data-hu="Kanban, felelősök, ajánlatkövetés — húzható kártyákkal." data-en="Kanban, owners, quote tracking — with drag-and-drop cards.">Kanban, felelősök, ajánlatkövetés — húzható kártyákkal.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-dot"></div>
+          <h3 data-hu="Ajánlat PDF" data-en="Quote PDF">Ajánlat PDF</h3>
+          <p data-hu="Katalógusból tételek, ÁFA, kedvezmény — arculatos PDF." data-en="Catalog lines, VAT, discount — branded PDF.">Katalógusból tételek, ÁFA, kedvezmény — arculatos PDF.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-dot"></div>
+          <h3 data-hu="CollectSign" data-en="CollectSign">CollectSign</h3>
+          <p data-hu="Szerződés e-aláírás, állapot élőben, időbélyeg." data-en="Contract e-sign, live status, timestamp.">Szerződés e-aláírás, állapot élőben, időbélyeg.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-dot"></div>
+          <h3 data-hu="Számlázó + NAV" data-en="Billing + NAV">Számlázó + NAV</h3>
+          <p data-hu="Díjbekérő–előleg–végszámla a külső számlázóban; NAV szinkron." data-en="Deposit–advance–final invoice in your billing tool; NAV sync.">Díjbekérő–előleg–végszámla a külső számlázóban; NAV szinkron.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-dot"></div>
+          <h3 data-hu="Robot &amp; AI" data-en="Robot &amp; AI">Robot &amp; AI</h3>
+          <p data-hu="Státuszváltás → e-mail/teendő; AI összefoglaló és navigáció." data-en="Status change → email/task; AI summary and navigation.">Státuszváltás → e-mail/teendő; AI összefoglaló és navigáció.</p>
+        </div>
+      </div>
+
+      <div class="cap-strip reveal d3">
+        <div class="cap-item">
+          <span class="cap-tag">01</span>
+          <div>
+            <h4 data-hu="Értékesítés" data-en="Sales">Értékesítés</h4>
+            <p data-hu="Lead, ajánlatkövetés, pipeline Kanban — ami az asztalon történik, az a táblán is látszik." data-en="Leads, quote tracking, pipeline Kanban — what happens on the desk shows on the board.">Lead, ajánlatkövetés, pipeline Kanban — ami az asztalon történik, az a táblán is látszik.</p>
+          </div>
+        </div>
+        <div class="cap-item">
+          <span class="cap-tag">02</span>
+          <div>
+            <h4 data-hu="Ügyfél &amp; ügyfélszolgálat" data-en="Accounts &amp; support">Ügyfél &amp; ügyfélszolgálat</h4>
+            <p data-hu="360° adatlap, e-mail/hívás/jegyzet idővonal, ticketing — egy helyen a történet." data-en="360° profile, email/call/note timeline, ticketing — the full story in one place.">360° adatlap, e-mail/hívás/jegyzet idővonal, ticketing — egy helyen a történet.</p>
+          </div>
+        </div>
+        <div class="cap-item">
+          <span class="cap-tag">03</span>
+          <div>
+            <h4 data-hu="Projektek &amp; mérföldkövek" data-en="Projects &amp; milestones">Projektek &amp; mérföldkövek</h4>
+            <p data-hu="Megrendelés teljesítés, feladatok, határidők — a nyert deal után is kézben tartva." data-en="Order fulfillment, tasks, deadlines — still controlled after the deal is won.">Megrendelés teljesítés, feladatok, határidők — a nyert deal után is kézben tartva.</p>
+          </div>
+        </div>
+        <div class="cap-item">
+          <span class="cap-tag">04</span>
+          <div>
+            <h4 data-hu="Marketing" data-en="Marketing">Marketing</h4>
+            <p data-hu="Hírlevél, automatizált e-mail sorozatok, webes űrlapok, forrásmérés." data-en="Newsletters, automated email sequences, web forms, source attribution.">Hírlevél, automatizált e-mail sorozatok, webes űrlapok, forrásmérés.</p>
+          </div>
+        </div>
+        <div class="cap-item">
+          <span class="cap-tag">05</span>
+          <div>
+            <h4 data-hu="Pénzügy a CRM mellett" data-en="Finance beside CRM">Pénzügy a CRM mellett</h4>
+            <p data-hu="Fizetési emlékeztetők és kintlévőség-nézet — a számlát a számlázóprogramod állítja ki, a Kaizo köti össze." data-en="Payment reminders and receivables view — your billing tool issues invoices; Kaizo connects the dots.">Fizetési emlékeztetők és kintlévőség-nézet — a számlát a számlázóprogramod állítja ki, a Kaizo köti össze.</p>
+          </div>
+        </div>
+        <div class="cap-item">
+          <span class="cap-tag">06</span>
+          <div>
+            <h4 data-hu="Dokumentumok &amp; BI" data-en="Documents &amp; BI">Dokumentumok &amp; BI</h4>
+            <p data-hu="Ajánlat, szerződés, teljesítési igazolás PDF; bevétel, win rate, aktivitás riportok." data-en="Quote, contract, completion certificate PDFs; revenue, win rate, activity reports.">Ajánlat, szerződés, teljesítési igazolás PDF; bevétel, win rate, aktivitás riportok.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="flow-cta reveal d3">
+        <a class="btn btn-cyan" href="kaizo-crm.html" target="_blank" rel="noopener"
+           data-hu="Kattintható CRM demó" data-en="Clickable CRM demo">Kattintható CRM demó</a>
+      </p>
+    </div>
+  </section>
+
+<div class="divider"></div>
 
   <section class="stats-section">
     <div class="stats-grid">
@@ -956,9 +1178,9 @@
           ERP - szigetek<br><em>nélkül.</em>
         </h2>
         <p class="section-body reveal d2"
-           data-hu="Pénzügy, készlet, beszerzés, HR — egyetlen átlátható rendszerben, mesterséges intelligencia eszközökkel megtámogatva. A Kaizo ERP nyitott architektúrára épül: csatlakozhat a könyvelő szoftveredhez, a bankodhoz, és minden IT megoldáshoz, amelyet már használsz. Egy információforrás, az egész cégnek."
-           data-en="Finance, inventory, procurement, and HR — one transparent system, backed by AI tools. Kaizo ERP is built on open architecture: connect your accounting software, your bank, and every IT solution you already use. One source of information for the whole company.">
-          Pénzügy, készlet, beszerzés, HR — egyetlen átlátható rendszerben, mesterséges intelligencia eszközökkel megtámogatva. A Kaizo ERP nyitott architektúrára épül: csatlakozhat a könyvelő szoftveredhez, a bankodhoz, és minden IT megoldáshoz, amelyet már használsz. Egy információforrás, az egész cégnek.
+           data-hu="Pénzügy, készlet, beszerzés — átláthatóan, a számlázóddal és a NAV Online Számlával összekötve. A Kaizo nem váltja le a számlázóprogramodat: összeköti a CRM folyamatot a díjbekérővel, előleggel, végszámlával és a kintlévőségekkel. Egy információforrás, az egész cégnek."
+           data-en="Finance, inventory, procurement — clearly linked to your billing tool and NAV Online Invoice. Kaizo doesn’t replace your invoicing software: it connects the CRM flow to deposits, advances, final invoices and receivables. One source of truth for the whole company.">
+          Pénzügy, készlet, beszerzés — átláthatóan, a számlázóddal és a NAV Online Számlával összekötve. A Kaizo nem váltja le a számlázóprogramodat: összeköti a CRM folyamatot a díjbekérővel, előleggel, végszámlával és a kintlévőségekkel. Egy információforrás, az egész cégnek.
         </p>
       </div>
       <div class="reveal d3">
@@ -998,10 +1220,10 @@
           <div class="demo-card-icon">👥</div>
           <div>
             <div class="demo-card-title" data-hu="CRM Dashboard" data-en="CRM Dashboard">CRM Dashboard</div>
-            <div class="demo-card-sub" data-hu="Leadek · Pipeline · Ügyfelek · Teendők" data-en="Leads · Pipeline · Customers · Tasks">Leadek · Pipeline · Ügyfelek · Teendők</div>
+            <div class="demo-card-sub" data-hu="Pipeline · Ticketek · Projektek · AI · Riportok" data-en="Pipeline · Tickets · Projects · AI · Reports">Pipeline · Ticketek · Projektek · AI · Riportok</div>
           </div>
           <p class="demo-card-desc"
-             data-hu="Kezeld az értékesítési pipeline-t, kövesd a leadeket és ügyfeleket, rögzíts aktivitásokat — drag & drop Kanban táblával."
+             data-hu="Pipeline Kanban, 360° ügyfél, ticketek, projektek, marketing, automatizmusok, AI asszisztens, dokumentumok és BI — belépés nélkül, példaadattal."
              data-en="Manage your sales pipeline, track leads and customers, log activities — with drag & drop Kanban board.">
             Kezeld az értékesítési pipeline-t, kövesd a leadeket és ügyfeleket, rögzíts aktivitásokat — drag &amp; drop Kanban táblával.
           </p>

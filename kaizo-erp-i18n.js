@@ -1,6 +1,7 @@
 /* Kaizo ERP — HU/EN UI strings */
 window.KaizoERP_i18n = {
   hu: {
+    erp_integ_banner: 'A Kaizo nem a számlázóprogramod: díjbekérő–előleg–végszámla a Számlázz.hu / Billingo felé indul, a NAV Online Számla szinkronnal jön vissza a státusz. Ez a demó a pénzügyi áttekintést mutatja.',
     doc_title: 'Kaizo ERP',
     search_ph: 'Keresés...', back: '← Vissza',
     nav_finance: 'Pénzügy', nav_procurement: 'Beszerzés', nav_reports: 'Riportok',
@@ -52,6 +53,7 @@ window.KaizoERP_i18n = {
     btn_cancel: 'Mégsem', btn_draft_save: 'Piszkozat mentése', btn_oi_issue: 'Számla kiállítása', btn_ii_post: 'Rögzítés & Könyvelés', btn_pay_post: 'Könyvelés & Mentés', btn_po_send: 'Küldés jóváhagyásra', btn_cu_save: 'Vevő mentése', btn_vn_save: 'Szállító mentése', btn_rc_post: 'Rögzítés & Raktárba könyvelés',
   },
   en: {
+    erp_integ_banner: 'Kaizo is not your invoicing app: deposit–advance–final invoice starts toward Számlázz.hu / Billingo; NAV Online Invoice syncs status back. This demo shows the finance overview.',
     doc_title: 'Kaizo ERP',
     search_ph: 'Search...', back: '← Back',
     nav_finance: 'Finance', nav_procurement: 'Procurement', nav_reports: 'Reports',

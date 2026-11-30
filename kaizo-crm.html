@@ -198,6 +198,30 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
   .tw table td{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;border:none;font-size:.78rem;}
   .tw table td::before{content:attr(data-label);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-right:.5rem;}
 }
+
+/* MODULE DEMO */
+.mod-banner{background:var(--cyan-dim);border:1px solid rgba(41,172,217,.25);border-radius:var(--rs);padding:.75rem 1rem;font-size:.76rem;color:var(--dim);margin-bottom:1rem;line-height:1.55}
+.mod-banner strong{color:var(--cyan);font-weight:500}
+.ms-list{display:flex;flex-direction:column;gap:.55rem;padding:1rem 1.2rem}
+.ms-row{display:flex;align-items:center;gap:.7rem;padding:.7rem .85rem;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs)}
+.ms-row .ms-name{flex:1;font-size:.8rem;font-weight:500}
+.ms-row .ms-meta{font-size:.68rem;color:var(--mu);font-family:'DM Mono',monospace}
+.ms-track{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.45rem}
+.ms-chip{font-size:.62rem;padding:.12rem .45rem;border-radius:100px;background:var(--s2);border:1px solid var(--bd);color:var(--dim)}
+.ms-chip.on{background:var(--cyan-dim);border-color:rgba(41,172,217,.35);color:var(--cyan)}
+.ms-chip.done{background:rgba(52,199,89,.12);border-color:rgba(52,199,89,.3);color:var(--green)}
+.ai-panel{padding:1.2rem;display:flex;flex-direction:column;gap:.9rem}
+.ai-prompt{display:flex;gap:.6rem;flex-wrap:wrap}
+.ai-prompt button{background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:.4rem .9rem;font-size:.74rem;color:var(--dim);cursor:pointer;font-family:'DM Sans',sans-serif}
+.ai-prompt button:hover,.ai-prompt button.active{border-color:var(--cyan);color:var(--cyan)}
+.ai-out{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:1rem 1.1rem;font-size:.82rem;line-height:1.65;color:var(--dim);min-height:110px}
+.ai-out strong{color:var(--tx)}
+.auto-rule{padding:1rem 1.2rem;border-bottom:1px solid var(--bd)}
+.auto-rule:last-child{border-bottom:none}
+.auto-if{font-size:.72rem;color:var(--mu);margin-bottom:.25rem;letter-spacing:.08em;text-transform:uppercase}
+.auto-then{font-size:.84rem;color:var(--tx)}
+.auto-then span{color:var(--cyan)}
+
 </style>
 </head>
 <body>
@@ -211,14 +235,30 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
     <div class="nl" data-i18n="sidebar_sales">Értékesítés</div>
     <div class="ni active" onclick="nav('dashboard',this)"><span class="ic">📊</span><span data-i18n="nav_dashboard">Dashboard</span></div>
     <div class="ni" onclick="nav('pipeline',this)"><span class="ic">🔀</span><span data-i18n="nav_pipeline">Pipeline</span></div>
-    <div class="ni" onclick="nav('customers',this)"><span class="ic">👥</span><span data-i18n="nav_customers">Ügyfelek</span></div>
     <div class="ni" onclick="nav('leads',this)"><span class="ic">📋</span><span data-i18n="nav_leads">Leadek</span></div>
+  </div>
+  <div class="ns" style="margin-top:.35rem">
+    <div class="nl" data-i18n="sidebar_service">Ügyfelek</div>
+    <div class="ni" onclick="nav('customers',this)"><span class="ic">👥</span><span data-i18n="nav_customers">Ügyfelek</span></div>
+    <div class="ni" onclick="nav('tickets',this)"><span class="ic">🎫</span><span data-i18n="nav_tickets">Ticketek</span></div>
     <div class="ni" onclick="nav('activities',this)"><span class="ic">📅</span><span data-i18n="nav_activities">Teendők</span></div>
   </div>
-  <div class="ns" style="margin-top:.4rem">
+  <div class="ns" style="margin-top:.35rem">
+    <div class="nl" data-i18n="sidebar_delivery">Teljesítés</div>
+    <div class="ni" onclick="nav('projects',this)"><span class="ic">📁</span><span data-i18n="nav_projects">Projektek</span></div>
+    <div class="ni" onclick="nav('documents',this)"><span class="ic">📄</span><span data-i18n="nav_documents">Dokumentumok</span></div>
+  </div>
+  <div class="ns" style="margin-top:.35rem">
+    <div class="nl" data-i18n="sidebar_growth">Növekedés</div>
+    <div class="ni" onclick="nav('marketing',this)"><span class="ic">📣</span><span data-i18n="nav_marketing">Marketing</span></div>
+    <div class="ni" onclick="nav('automations',this)"><span class="ic">⚙️</span><span data-i18n="nav_automations">Automatizmusok</span></div>
+    <div class="ni" onclick="nav('ai',this)"><span class="ic">🤖</span><span data-i18n="nav_ai">AI asszisztens</span></div>
+  </div>
+  <div class="ns" style="margin-top:.35rem">
     <div class="nl" data-i18n="sidebar_reports">Riportok</div>
     <div class="ni" onclick="nav('forecast',this)"><span class="ic">📈</span><span data-i18n="nav_forecast">Előrejelzés</span></div>
     <div class="ni" onclick="nav('team',this)"><span class="ic">🏆</span><span data-i18n="nav_team">Csapat telj.</span></div>
+    <div class="ni" onclick="nav('bi',this)"><span class="ic">📉</span><span data-i18n="nav_bi">BI / Riportok</span></div>
   </div>
 </aside>
 
@@ -462,6 +502,159 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
         A CRM a Kaizo backendhez csatlakozik (JWT). A pipeline, ügyfelek, aktivitások a saját Postgres adatbázisban élnek — nem Odoo.
       </div>
     </div>
+  </div>
+</div>
+
+
+<!-- ══ TICKETEK ══ -->
+<div class="page" id="pg-tickets">
+  <div class="phd">
+    <h1 data-i18n="tick_title">Ticketek</h1>
+    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+  </div>
+  <div class="mod-banner" data-i18n="tick_banner">Ügyfélszolgálati sorok (admin / IT / PM) — a 360° ügyféladatlap idővonalához kapcsolva. Belépés nélkül, példaadattal.</div>
+  <div class="kgrid">
+    <div class="kc"><div class="kl" data-i18n="tick_k1">Nyitott</div><div class="kv">7</div><div class="kd wa" data-i18n="tick_k1d">aktív</div></div>
+    <div class="kc"><div class="kl" data-i18n="tick_k2">SLA &lt; 4ó</div><div class="kv">3</div><div class="kd dn" data-i18n="tick_k2d">figyelem</div></div>
+    <div class="kc"><div class="kl" data-i18n="tick_k3">Megoldott (7n)</div><div class="kv">18</div><div class="kd up">▲ 22%</div></div>
+    <div class="kc"><div class="kl" data-i18n="tick_k4">Átl. válasz</div><div class="kv">1.4ó</div><div class="kd up" data-i18n="tick_k4d">jó</div></div>
+  </div>
+  <div class="card">
+    <div class="cs"><span class="si">🔍</span><input type="text" id="tkSearch" oninput="renderTickets()" data-i18n-placeholder="tick_search" placeholder="Keresés: ticket, ügyfél, sor..."></div>
+    <div class="tw"><table>
+      <thead><tr>
+        <th data-i18n="th_ticket">Ticket</th><th data-i18n="th_queue">Sor</th><th data-i18n="th_cust_name">Ügyfél</th>
+        <th data-i18n="th_owner">Felelős</th><th data-i18n="th_prio">Prio</th><th data-i18n="th_state">Állapot</th>
+      </tr></thead>
+      <tbody id="tkBody"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══ PROJEKTEK ══ -->
+<div class="page" id="pg-projects">
+  <div class="phd">
+    <h1 data-i18n="proj_title">Projektek &amp; mérföldkövek</h1>
+    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+  </div>
+  <div class="mod-banner" data-i18n="proj_banner">Nyert deal után a teljesítés: feladatok, határidők, mérföldkövek. Konfigurálható lépések — nem pályázatspecifikus sablon.</div>
+  <div class="kgrid">
+    <div class="kc"><div class="kl" data-i18n="proj_k1">Aktív projekt</div><div class="kv">5</div><div class="kd up" data-i18n="pipe_active">aktív</div></div>
+    <div class="kc"><div class="kl" data-i18n="proj_k2">Közelgő mérföldkő</div><div class="kv">2</div><div class="kd wa" data-i18n="tick_k2d">figyelem</div></div>
+    <div class="kc"><div class="kl" data-i18n="proj_k3">Késésben</div><div class="kv">1</div><div class="kd dn" data-i18n="act_watch">figyelj rá</div></div>
+    <div class="kc"><div class="kl" data-i18n="proj_k4">Kész (90n)</div><div class="kv">9</div><div class="kd up">▲ 11%</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct" data-i18n="proj_list">Projektek</span></div>
+    <div class="ms-list" id="projList"></div>
+  </div>
+</div>
+
+<!-- ══ MARKETING ══ -->
+<div class="page" id="pg-marketing">
+  <div class="phd">
+    <h1 data-i18n="mkt_title">Marketing</h1>
+    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+  </div>
+  <div class="mod-banner" data-i18n="mkt_banner">Hírlevél, automatizált e-mail sorozatok, webes űrlapok és forrásmérés — a lead a pipeline-ba esik, nem külön szigetbe.</div>
+  <div class="kgrid">
+    <div class="kc"><div class="kl" data-i18n="mkt_k1">Aktív kampány</div><div class="kv">4</div><div class="kd up" data-i18n="pipe_active">aktív</div></div>
+    <div class="kc"><div class="kl" data-i18n="mkt_k2">Megnyitás</div><div class="kv">38%</div><div class="kd up">▲ 4pp</div></div>
+    <div class="kc"><div class="kl" data-i18n="mkt_k3">Űrlap lead (30n)</div><div class="kv">62</div><div class="kd up">▲ 18%</div></div>
+    <div class="kc"><div class="kl" data-i18n="mkt_k4">Top forrás</div><div class="kv" style="font-size:1.05rem">Web</div><div class="kd" data-i18n="mkt_k4d">42%</div></div>
+  </div>
+  <div class="r2">
+    <div class="card">
+      <div class="ch"><span class="ct" data-i18n="mkt_campaigns">Kampányok &amp; sorozatok</span></div>
+      <div class="tw"><table>
+        <thead><tr><th data-i18n="th_campaign">Kampány</th><th data-i18n="th_type">Típus</th><th data-i18n="th_status">Státusz</th><th data-i18n="th_sent">Küldve</th></tr></thead>
+        <tbody id="mktBody"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct" data-i18n="mkt_forms">Webes űrlapok</span></div>
+      <div class="ms-list" id="mktForms"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUTOMATIZMUSOK ══ -->
+<div class="page" id="pg-automations">
+  <div class="phd">
+    <h1 data-i18n="auto_title">Automatizmusok</h1>
+    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+  </div>
+  <div class="mod-banner" data-i18n="auto_banner">Státuszváltás → e-mail vagy teendő. Follow-up emlékeztető, lejárt számla figyelés, CollectSign állapot — a robotréteg a CRM-ben.</div>
+  <div class="card">
+    <div class="ch"><span class="ct" data-i18n="auto_rules">Szabályok</span><span class="badge bw" data-i18n="auto_active_n">6 aktív</span></div>
+    <div id="autoList"></div>
+  </div>
+</div>
+
+<!-- ══ AI ASSZISZTENS ══ -->
+<div class="page" id="pg-ai">
+  <div class="phd">
+    <h1 data-i18n="ai_title">AI asszisztens</h1>
+    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+  </div>
+  <div class="mod-banner" data-i18n="ai_banner">Ugyanaz a robot / AI ügynök narratíva: előzmény-összefoglaló, adatlap-kivonat, szerződés-kivonat, riport és navigáció a rendszerben. A hangos AI ügynökök külön demóban.</div>
+  <div class="r2">
+    <div class="card">
+      <div class="ch"><span class="ct" data-i18n="ai_ask">Mit csináljon az asszisztens?</span></div>
+      <div class="ai-panel">
+        <div class="ai-prompt" id="aiPrompts"></div>
+        <div class="ai-out" id="aiOut" data-i18n="ai_out_ph">Válassz egy mintakérést a fenti gombok közül — a válasz példa, helyi demóadatból.</div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="bpp" href="kaizo-ai-agents.html" target="_blank" rel="noopener" style="text-decoration:none" data-i18n="ai_voice_cta">Hangos AI ügynökök →</a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct" data-i18n="ai_recent">Legutóbbi AI műveletek</span></div>
+      <div class="act-list" id="aiActs"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DOKUMENTUMOK ══ -->
+<div class="page" id="pg-documents">
+  <div class="phd">
+    <h1 data-i18n="docs_title">Dokumentumok</h1>
+    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+  </div>
+  <div class="mod-banner" data-i18n="docs_banner">Ajánlat, szerződés, teljesítési igazolás PDF. CollectSign aláírás után az aláírt példány a dokumentumtárban marad — a számlát a külső számlázó állítja ki.</div>
+  <div class="card">
+    <div class="cs"><span class="si">🔍</span><input type="text" id="docSearch" oninput="renderDocs()" data-i18n-placeholder="docs_search" placeholder="Keresés: dokumentum, ügyfél..."></div>
+    <div class="tw"><table>
+      <thead><tr>
+        <th data-i18n="th_doc">Dokumentum</th><th data-i18n="th_cust_name">Ügyfél</th><th data-i18n="th_type">Típus</th>
+        <th data-i18n="th_sign">Aláírás</th><th data-i18n="th_date">Dátum</th>
+      </tr></thead>
+      <tbody id="docBody"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══ BI ══ -->
+<div class="page" id="pg-bi">
+  <div class="phd">
+    <h1 data-i18n="bi_title">BI / Riportok</h1>
+    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+  </div>
+  <div class="mod-banner" data-i18n="bi_banner">Bevétel, win rate, aktivitás — és a magyar folyamat metrikái: CollectSign aláírási arány, díjbekérő→számla átfutás, forrás szerinti konverzió.</div>
+  <div class="kgrid">
+    <div class="kc"><div class="kl" data-i18n="bi_k1">Bevétel (YTD)</div><div class="kv">186M</div><div class="kd up">▲ 15.8%</div></div>
+    <div class="kc"><div class="kl" data-i18n="bi_k2">Win rate</div><div class="kv">74%</div><div class="kd up">▲ 3pp</div></div>
+    <div class="kc"><div class="kl" data-i18n="bi_k3">CollectSign arány</div><div class="kv">91%</div><div class="kd up" data-i18n="bi_k3d">aláírt / kiküldött</div></div>
+    <div class="kc"><div class="kl" data-i18n="bi_k4">Átl. aktivitás / deal</div><div class="kv">6.2</div><div class="kd" data-i18n="bi_k4d">30 nap</div></div>
+  </div>
+  <div class="r2">
+    <div class="card"><div class="ch"><span class="ct" data-i18n="bi_chart1">Bevétel vs terv</span></div><div class="cw"><canvas id="biChart"></canvas></div></div>
+    <div class="card"><div class="ch"><span class="ct" data-i18n="bi_funnel">Folyamat konverzió</span></div><div class="funnel-wrap" id="biFunnel"></div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct" data-i18n="bi_sources">Forrásmérés — nyert deal</span></div>
+    <div class="funnel-wrap" id="biSources"></div>
   </div>
 </div>
 
@@ -734,7 +927,7 @@ function t(k) {
   if (I18N.hu[k] !== undefined) return I18N.hu[k];
   return k;
 }
-const PAGE_KEY = { dashboard:'page_dashboard', pipeline:'page_pipeline', customers:'page_customers', leads:'page_leads', activities:'page_activities', forecast:'page_forecast', team:'page_team', settings:'page_settings', detail:'page_detail', 'new-lead':'page_new_lead', 'new-customer':'page_new_customer', 'new-activity':'page_new_activity' };
+const PAGE_KEY = { dashboard:'page_dashboard', pipeline:'page_pipeline', customers:'page_customers', leads:'page_leads', activities:'page_activities', forecast:'page_forecast', team:'page_team', settings:'page_settings', detail:'page_detail', 'new-lead':'page_new_lead', 'new-customer':'page_new_customer', 'new-activity':'page_new_activity', tickets:'page_tickets', projects:'page_projects', marketing:'page_marketing', automations:'page_automations', ai:'page_ai', documents:'page_documents', bi:'page_bi' };
 function applyStaticI18n() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n'); if (!k) return;
@@ -761,7 +954,8 @@ function setLang(lang) {
   i18nStageSelect();
   el('tbTitle').textContent = t(PAGE_KEY[currentNavPage] || 'page_dashboard');
   applyPeriod(activePeriod);
-  renderPipeline(); renderCust(); renderLeads(); renderActs(); renderTeam(); renderFunnel();
+  renderPipeline(); renderCust(); renderLeads(); renderActs(); renderTeam(); renderFunnel(); renderModules();
+  if(currentNavPage==='bi') renderBI();
   const d = PD[activePeriod];
   if (d) { updateDashChart(d); updateForecastChart(d); }
   setConnBadge(connBadgeState);
@@ -823,6 +1017,54 @@ let TEAM = [
   {id:3,name:'Fekete Péter',leads:31,won:12,lost:5,winrate:70,revenue:16800000,avg_deal:1400000},
   {id:4,name:'Szabó Rita',leads:27,won:9,lost:7,winrate:56,revenue:12600000,avg_deal:1400000},
 ];
+
+/* ══ MODULE DEMO DATA ══ */
+const TICKETS = [
+  {id:'T-1042',title:'Bejelentkezési hiba mobilról',queue:'IT',partner:'Tech Kft.',user:'Szabó Rita',prio:2,status:'open'},
+  {id:'T-1041',title:'Ajánlat PDF arculat javítás',queue:'Admin',partner:'Kovács Bt.',user:'Balogh Éva',prio:1,status:'open'},
+  {id:'T-1038',title:'CollectSign link újra küldése',queue:'PM',partner:'Logisztika Kft.',user:'Fekete Péter',prio:3,status:'progress'},
+  {id:'T-1035',title:'NAV szinkron — hiányzó bejövő',queue:'IT',partner:'Holding Group',user:'Szabó Rita',prio:2,status:'open'},
+  {id:'T-1029',title:'Hírlevél leiratkozás',queue:'Admin',partner:'E-com Kft.',user:'Balogh Éva',prio:0,status:'done'},
+  {id:'T-1024',title:'Mérföldkő határidő módosítás',queue:'PM',partner:'Builder Zrt.',user:'Nagy Ádám',prio:1,status:'progress'},
+  {id:'T-1018',title:'Számlázz.hu státusz nem frissül',queue:'IT',partner:'Gyártó Zrt.',user:'Szabó Rita',prio:3,status:'open'},
+];
+const PROJECTS = [
+  {name:'Pénzügyi modul — Holding',partner:'Holding Group',owner:'Nagy Ádám',pct:72,milestones:['Kickoff','Adatmigráció','Teszt','Élesítés'],done:2,due:'2026-04-18'},
+  {name:'Robot telepítés — Gyártó',partner:'Gyártó Zrt.',owner:'Nagy Ádám',pct:45,milestones:['Helyszín','Szállítás','Üzembe','Oktatás','Átadás'],done:2,due:'2026-05-02'},
+  {name:'HR rendszer — Logisztika',partner:'Logisztika Kft.',owner:'Fekete Péter',pct:88,milestones:['Szerződés','Beállítás','Betanítás','Go-live'],done:3,due:'2026-03-28'},
+  {name:'IoT dashboard — Smart',partner:'Smart Zrt.',owner:'Szabó Rita',pct:30,milestones:['Spec','Prototípus','Pilot','Éles'],done:1,due:'2026-06-10'},
+  {name:'Webshop csatoló — E-com',partner:'E-com Kft.',owner:'Fekete Péter',pct:15,milestones:['Felmérés','Fejlesztés','UAT','Éles'],done:0,due:'2026-04-30'},
+];
+const CAMPAIGNS = [
+  {name:'Q1 ERP webinárium',type:'Hírlevél',status:'sent',sent:1840},
+  {name:'Nurture — ajánlat után',type:'Sorozat',status:'active',sent:412},
+  {name:'CollectSign esettanulmány',type:'Hírlevél',status:'draft',sent:0},
+  {name:'Új lead welcome (3 lépés)',type:'Sorozat',status:'active',sent:956},
+];
+const FORMS = [
+  {name:'Demo kérés — kaizo.hu',src:'Web',leads:38},
+  {name:'Webinárium regisztráció',src:'Kampány',leads:17},
+  {name:'Árajánlat űrlap',src:'Landing',leads:7},
+];
+const AUTOS = [
+  {when:'Deal → Ajánlat',then:'E-mail az ügyfélnek + teendő a felelősnek'},
+  {when:'Ajánlat elfogadva',then:'Szerződés sablon + CollectSign előkészítés'},
+  {when:'CollectSign: Aláírva',then:'Deal → Megnyert + díjbekérő indítás a számlázóban'},
+  {when:'Számla lejárt +3 nap',then:'Fizetési emlékeztető e-mail (sablon)'},
+  {when:'Lead 7 nap inaktív',then:'Follow-up hívás a felelősnek'},
+  {when:'Ticket SLA < 1 óra',then:'Értesítés a sor vezetőjének'},
+];
+const DOCS = [
+  {name:'Ajánlat v2 — Robot automatizálás',partner:'Gyártó Zrt.',type:'Ajánlat',sign:'—',date:'2026-03-12'},
+  {name:'Szerződés — HR rendszer',partner:'Logisztika Kft.',type:'Szerződés',sign:'CollectSign · Kiküldve',date:'2026-03-18'},
+  {name:'Szerződés — Pénzügyi modul',partner:'Holding Group',type:'Szerződés',sign:'Aláírva ✓',date:'2026-03-08'},
+  {name:'Teljesítési igazolás — modul 1',partner:'Holding Group',type:'TIG',sign:'—',date:'2026-03-20'},
+  {name:'Ajánlat — IoT platform',partner:'Smart Zrt.',type:'Ajánlat',sign:'—',date:'2026-03-15'},
+  {name:'ÁSZF melléklet',partner:'Logisztika Kft.',type:'Melléklet',sign:'CollectSign',date:'2026-03-18'},
+];
+let biChartInst = null;
+
+
 
 /* ══ HELPERS ══ */
 const fM  = n => (n/1000000).toFixed(2)+'M '+(LANG==='en'?'HUF':'Ft');
@@ -1800,12 +2042,118 @@ function showToast(msg) {
   setTimeout(()=>node.classList.remove('show'),3000);
 }
 
+
+/* ══ MODULE RENDERS ══ */
+function tickStatusBadge(s){
+  const m={open:'bq',progress:'bn',done:'bw'}; const lab={open:()=>t('tick_st_open'),progress:()=>t('tick_st_prog'),done:()=>t('tick_st_done')};
+  return `<span class="badge ${m[s]||'bn'}">${lab[s]?lab[s]():s}</span>`;
+}
+function renderTickets(){
+  const q=(el('tkSearch')?.value||'').toLowerCase();
+  const rows=TICKETS.filter(x=>!q||`${x.id} ${x.title} ${x.partner} ${x.queue}`.toLowerCase().includes(q));
+  const stars=p=>'★'.repeat(p)+'☆'.repeat(Math.max(0,3-p));
+  if(!el('tkBody'))return;
+  el('tkBody').innerHTML=rows.map(x=>`<tr onclick="showToast('${x.id}: ${x.title.replace(/'/g,"\\'")}')">
+    <td data-label="${t('th_ticket')}"><strong>${x.id}</strong><div style="font-size:.72rem;color:var(--mu);margin-top:.15rem">${x.title}</div></td>
+    <td data-label="${t('th_queue')}"><span class="badge bn">${x.queue}</span></td>
+    <td data-label="${t('th_cust_name')}">${x.partner}</td>
+    <td data-label="${t('th_owner')}">${x.user}</td>
+    <td data-label="${t('th_prio')}" style="color:var(--orange)">${stars(x.prio)}</td>
+    <td data-label="${t('th_state')}">${tickStatusBadge(x.status)}</td>
+  </tr>`).join('');
+}
+function renderProjects(){
+  if(!el('projList'))return;
+  el('projList').innerHTML=PROJECTS.map(p=>{
+    const chips=p.milestones.map((m,i)=>`<span class="ms-chip ${i<p.done?'done':(i===p.done?'on':'')}">${m}</span>`).join('');
+    return `<div class="ms-row" style="flex-direction:column;align-items:stretch;gap:.45rem;cursor:pointer" onclick="showToast('${p.name.replace(/'/g,"\\'")}')">
+      <div style="display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;width:100%">
+        <div><div class="ms-name">${p.name}</div><div class="ms-meta">${p.partner} · ${p.owner}</div></div>
+        <div class="ms-meta">${p.pct}% · ${p.due}</div>
+      </div>
+      <div class="prob-track" style="height:6px"><div class="prob-fill" style="width:${p.pct}%;background:var(--cyan)"></div></div>
+      <div class="ms-track">${chips}</div>
+    </div>`;
+  }).join('');
+}
+function renderMarketing(){
+  if(el('mktBody')){
+    el('mktBody').innerHTML=CAMPAIGNS.map(c=>{
+      const bc=c.status==='active'?'bw':(c.status==='sent'?'bn':'bdr');
+      const lab=c.status==='active'?t('mkt_st_active'):(c.status==='sent'?t('mkt_st_sent'):t('mkt_st_draft'));
+      return `<tr onclick="showToast('${c.name.replace(/'/g,"\\'")}')"><td data-label="${t('th_campaign')}">${c.name}</td><td data-label="${t('th_type')}">${c.type}</td><td data-label="${t('th_status')}"><span class="badge ${bc}">${lab}</span></td><td data-label="${t('th_sent')}" style="font-family:'DM Mono',monospace">${c.sent||'—'}</td></tr>`;
+    }).join('');
+  }
+  if(el('mktForms')){
+    el('mktForms').innerHTML=FORMS.map(f=>`<div class="ms-row" onclick="showToast('${f.name}')"><div class="ms-name">${f.name}<div class="ms-meta">${f.src}</div></div><div class="ms-meta">${f.leads} lead</div></div>`).join('');
+  }
+}
+function renderAutomations(){
+  if(!el('autoList'))return;
+  el('autoList').innerHTML=AUTOS.map(a=>`<div class="auto-rule"><div class="auto-if">${t('auto_if')} <strong style="color:var(--tx);font-weight:500;text-transform:none;letter-spacing:0">${a.when}</strong></div><div class="auto-then">${t('auto_then')} <span>${a.then}</span></div></div>`).join('');
+}
+function renderDocs(){
+  const q=(el('docSearch')?.value||'').toLowerCase();
+  const rows=DOCS.filter(d=>!q||`${d.name} ${d.partner} ${d.type}`.toLowerCase().includes(q));
+  if(!el('docBody'))return;
+  el('docBody').innerHTML=rows.map(d=>`<tr onclick="showToast('${d.name.replace(/'/g,"\\'")}')">
+    <td data-label="${t('th_doc')}">${d.name}</td><td data-label="${t('th_cust_name')}">${d.partner}</td>
+    <td data-label="${t('th_type')}"><span class="badge bn">${d.type}</span></td>
+    <td data-label="${t('th_sign')}" style="font-size:.74rem;color:var(--dim)">${d.sign}</td>
+    <td data-label="${t('th_date')}" style="font-family:'DM Mono',monospace">${d.date}</td>
+  </tr>`).join('');
+}
+function renderAI(){
+  const prompts=[
+    {k:'ai_p1',out:'ai_o1'},{k:'ai_p2',out:'ai_o2'},{k:'ai_p3',out:'ai_o3'},{k:'ai_p4',out:'ai_o4'},{k:'ai_p5',out:'ai_o5'}
+  ];
+  if(el('aiPrompts')){
+    el('aiPrompts').innerHTML=prompts.map((p,i)=>`<button type="button" data-out="${p.out}" onclick="runAiPrompt(this)">${t(p.k)}</button>`).join('');
+  }
+  if(el('aiActs')){
+    const items=[
+      {t:t('ai_act1'),m:'Holding Group · '+t('ai_act1m'),d:'10:42'},
+      {t:t('ai_act2'),m:'Gyártó Zrt. · '+t('ai_act2m'),d:'09:15'},
+      {t:t('ai_act3'),m:t('ai_act3m'),d:'tegnap'},
+    ];
+    el('aiActs').innerHTML=items.map(a=>`<div class="act-item"><div class="act-dot" style="background:var(--cyan)"></div><div class="act-info"><div class="act-title">${a.t}</div><div class="act-meta">${a.m}</div></div><div class="act-date">${a.d}</div></div>`).join('');
+  }
+}
+function runAiPrompt(btn){
+  document.querySelectorAll('#aiPrompts button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const out=btn.getAttribute('data-out');
+  if(el('aiOut')) el('aiOut').innerHTML=t(out);
+}
+function renderBI(){
+  if(el('biFunnel')){
+    const steps=[{l:t('bi_f1'),c:100,w:'100%'},{l:t('bi_f2'),c:62,w:'62%'},{l:t('bi_f3'),c:41,w:'41%'},{l:t('bi_f4'),c:37,w:'37%'},{l:t('bi_f5'),c:34,w:'34%'}];
+    el('biFunnel').innerHTML=steps.map(s=>`<div class="f-stage"><div class="f-row"><span>${s.l}</span><span style="font-family:'DM Mono',monospace">${s.c}%</span></div><div class="f-bg"><div class="f-fill" style="width:${s.w};background:var(--cyan)">${s.c}</div></div></div>`).join('');
+  }
+  if(el('biSources')){
+    const src=[{l:'Web',c:42},{l:t('bi_src_ref'),c:28},{l:t('bi_src_event'),c:18},{l:t('bi_src_cold'),c:12}];
+    el('biSources').innerHTML=src.map(s=>`<div class="f-stage"><div class="f-row"><span>${s.l}</span><span style="font-family:'DM Mono',monospace">${s.c}%</span></div><div class="f-bg"><div class="f-fill" style="width:${s.c}%;background:rgba(41,172,217,.65)">${s.c}%</div></div></div>`).join('');
+  }
+  const canvas=el('biChart');
+  if(!canvas||typeof Chart==='undefined')return;
+  const ctx=canvas.getContext('2d');
+  if(biChartInst) biChartInst.destroy();
+  biChartInst=new Chart(ctx,{type:'bar',data:{labels:[t('month_jan'),t('month_feb'),t('month_mar'),t('month_apr'),t('month_may'),t('month_jun')],datasets:[
+    {label:t('chart_plan_short'),data:[28,32,30,36,34,40],backgroundColor:'rgba(41,172,217,.25)',borderRadius:4},
+    {label:t('chart_actual'),data:[26,34,31,38,33,0],backgroundColor:'rgba(41,172,217,.85)',borderRadius:4}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:getComputedStyle(document.documentElement).getPropertyValue('--dim')||'#888',font:{size:11}}}},scales:{x:{ticks:{color:'#888'},grid:{display:false}},y:{ticks:{color:'#888'},grid:{color:'rgba(128,128,128,.12)'}}}}});
+}
+function renderModules(){
+  renderTickets(); renderProjects(); renderMarketing(); renderAutomations(); renderDocs(); renderAI();
+}
+
+
 /* ══ GLOBAL SEARCH ══ */
 function gSearchFn() {
   const v = el('gSearch').value;
   const pg = document.querySelector('.page.active')?.id?.replace('pg-','');
-  const map = {leads:'lSearch',customers:'cSearch',activities:'aSearch',team:'tmSearch',pipeline:'pSearch'};
-  const fnMap = {leads:renderLeads,customers:renderCust,activities:renderActs,team:renderTeam,pipeline:renderPipeline};
+  const map = {leads:'lSearch',customers:'cSearch',activities:'aSearch',team:'tmSearch',pipeline:'pSearch',tickets:'tkSearch',documents:'docSearch'};
+  const fnMap = {leads:renderLeads,customers:renderCust,activities:renderActs,team:renderTeam,pipeline:renderPipeline,tickets:renderTickets,documents:renderDocs};
   const sid = map[pg]; if(sid){const e=el(sid);if(e)e.value=v;}
   fnMap[pg]?.();
 }
@@ -1817,8 +2165,14 @@ function nav(page, navEl) {
   document.getElementById('pg-'+page)?.classList.add('active');
   document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
   if(navEl) navEl.classList.add('active');
+  else {
+    const match=[...document.querySelectorAll('.ni')].find(n => (n.getAttribute('onclick')||'').includes("'"+page+"'"));
+    if(match) match.classList.add('active');
+  }
   el('tbTitle').textContent = t(PAGE_KEY[page] || 'page_dashboard');
   if(['forecast','team'].includes(page)) setTimeout(()=>{updateForecastChart(PD[activePeriod]);renderFunnel();},60);
+  if(page==='bi') setTimeout(renderBI,60);
+  if(['tickets','projects','marketing','automations','ai','documents'].includes(page)) renderModules();
   closeSB();
 }
 
@@ -1837,7 +2191,7 @@ applyStaticI18n();
 i18nStageSelect();
 document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === LANG));
 el('tbTitle').textContent = t(PAGE_KEY[currentNavPage]);
-renderPipeline(); renderCust(); renderLeads(); renderActs(); renderTeam(); renderFunnel();
+renderPipeline(); renderCust(); renderLeads(); renderActs(); renderTeam(); renderFunnel(); renderModules();
 applyPeriod('Q1');
 (async () => {
   try {
