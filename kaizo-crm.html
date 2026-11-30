@@ -221,6 +221,46 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
 .auto-if{font-size:.72rem;color:var(--mu);margin-bottom:.25rem;letter-spacing:.08em;text-transform:uppercase}
 .auto-then{font-size:.84rem;color:var(--tx)}
 .auto-then span{color:var(--cyan)}
+/* FILTER CHIPS */
+.chip-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:.32rem .85rem;font-size:.72rem;color:var(--dim);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s}
+.chip:hover{border-color:var(--cyan);color:var(--cyan)}.chip.on{background:var(--cyan-dim);border-color:rgba(41,172,217,.4);color:var(--cyan)}
+/* PARTNER GRID */
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.85rem}
+.p-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.1rem 1.2rem;cursor:pointer;box-shadow:var(--sh);transition:border-color .18s,transform .15s}
+.p-card:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.p-card h3{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:.35rem}
+.p-card .p-meta{font-size:.72rem;color:var(--mu);font-family:'DM Mono',monospace;line-height:1.55}
+.p-card .p-contact{font-size:.78rem;color:var(--dim);margin-top:.55rem}
+.p-card .p-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.75rem;gap:.5rem;flex-wrap:wrap}
+/* OPPORTUNITY MODAL */
+.opp-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:500;display:flex;align-items:stretch;justify-content:center;padding:1.2rem;opacity:0;pointer-events:none;transition:opacity .22s}
+.opp-backdrop.open{opacity:1;pointer-events:auto}
+.opp-modal{width:min(1080px,100%);max-height:100%;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:0 24px 80px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;transform:translateY(12px);transition:transform .22s}
+.opp-backdrop.open .opp-modal{transform:none}
+.opp-head{padding:1.1rem 1.4rem;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--s2)}
+.opp-head h2{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin:0}
+.opp-head .opp-sub{font-size:.78rem;color:var(--mu);margin-top:.25rem}
+.opp-head-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-start}
+.opp-body{display:flex;flex:1;min-height:0;overflow:hidden}
+.opp-side{width:180px;flex-shrink:0;border-right:1px solid var(--bd);padding:.7rem;overflow-y:auto;background:var(--sf)}
+.opp-side button{display:block;width:100%;text-align:left;background:transparent;border:none;border-radius:var(--rs);padding:.55rem .7rem;font-size:.76rem;color:var(--dim);cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:.2rem}
+.opp-side button:hover{background:var(--s2);color:var(--tx)}.opp-side button.active{background:var(--cyan-dim);color:var(--cyan)}
+.opp-content{flex:1;overflow-y:auto;padding:1.2rem 1.4rem}
+.opp-panel{display:none}.opp-panel.active{display:block;animation:fadeIn .18s ease}
+.opp-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1rem}
+@media(max-width:800px){.opp-body{flex-direction:column}.opp-side{width:100%;display:flex;gap:.35rem;overflow-x:auto;border-right:none;border-bottom:1px solid var(--bd)}.opp-side button{white-space:nowrap;width:auto}.opp-kv{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.opp-kv{grid-template-columns:1fr}.opp-backdrop{padding:.4rem}}
+.doc-row{display:flex;align-items:center;gap:.8rem;padding:.75rem 0;border-bottom:1px solid var(--bd)}
+.doc-row:last-child{border-bottom:none}
+.doc-row .dr-name{flex:1;min-width:0;font-size:.82rem;font-weight:500}
+.doc-row .dr-meta{font-size:.68rem;color:var(--mu);margin-top:.15rem}
+.tpl-card{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:1rem 1.1rem;cursor:pointer;transition:border-color .18s}
+.tpl-card:hover{border-color:var(--cyan)}
+.tpl-card h4{font-family:'Syne',sans-serif;font-size:.82rem;margin-bottom:.3rem}
+.tpl-card p{font-size:.72rem;color:var(--mu);line-height:1.45}
+.partner-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:520;display:flex;align-items:center;justify-content:center;padding:1rem}
+.partner-modal{width:min(520px,100%);max-height:90vh;overflow-y:auto;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.3rem 1.4rem;box-shadow:var(--sh)}
 
 </style>
 </head>
@@ -239,6 +279,7 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
   </div>
   <div class="ns" style="margin-top:.35rem">
     <div class="nl" data-i18n="sidebar_service">Ügyfelek</div>
+    <div class="ni" onclick="nav('partners',this)"><span class="ic">🏢</span><span data-i18n="nav_partners">Partnerek</span></div>
     <div class="ni" onclick="nav('customers',this)"><span class="ic">👥</span><span data-i18n="nav_customers">Ügyfelek</span></div>
     <div class="ni" onclick="nav('tickets',this)"><span class="ic">🎫</span><span data-i18n="nav_tickets">Ticketek</span></div>
     <div class="ni" onclick="nav('activities',this)"><span class="ic">📅</span><span data-i18n="nav_activities">Teendők</span></div>
@@ -616,19 +657,43 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
   </div>
 </div>
 
+<!-- ══ PARTNEREK ══ -->
+<div class="page" id="pg-partners">
+  <div class="phd">
+    <h1 data-i18n="partners_title">Partnerek</h1>
+    <div class="phd-right">
+      <span class="badge bn" data-i18n="demo_badge">Demó adat</span>
+      <button class="bpp" type="button" onclick="openPartnerEdit(null)" data-i18n="partners_new">+ Új partner</button>
+    </div>
+  </div>
+  <div class="mod-banner" data-i18n="partners_banner">Cégtörzs: adószám, bank, kapcsolattartó. Az ajánlat / szerződés / díjbekérő vevőadatai innen jönnek — CollectSign és a külső számlázó is ezt használja.</div>
+  <div class="cs" style="margin-bottom:1rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--sf)"><span class="si">🔍</span><input type="text" id="partnerSearch" oninput="renderPartners()" data-i18n-placeholder="partners_search" placeholder="Keresés: cég, adószám, kapcsolattartó..."></div>
+  <div class="p-grid" id="partnerGrid"></div>
+</div>
+
 <!-- ══ DOKUMENTUMOK ══ -->
 <div class="page" id="pg-documents">
   <div class="phd">
     <h1 data-i18n="docs_title">Dokumentumok</h1>
-    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+    <div class="phd-right">
+      <span class="badge bn" data-i18n="demo_badge">Demó adat</span>
+      <button class="bpp" type="button" onclick="showToast(t('docs_upload_toast'))" data-i18n="docs_upload">+ Feltöltés</button>
+    </div>
   </div>
-  <div class="mod-banner" data-i18n="docs_banner">Ajánlat, szerződés, teljesítési igazolás PDF. CollectSign aláírás után az aláírt példány a dokumentumtárban marad — a számlát a külső számlázó állítja ki.</div>
+  <div class="mod-banner" data-i18n="docs_banner">Ajánlatok, szerződések, aláírt CollectSign példányok és feltöltött doksik egy helyen. Sablonból PDF — a számla továbbra is a külső számlázóból jön.</div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="ch"><span class="ct" data-i18n="docs_templates">Ajánlat- és szerződéssablonok</span><span class="ca" onclick="showToast(t('docs_tpl_new_toast'))" data-i18n="docs_tpl_new">+ Új sablon</span></div>
+    <div class="r2" style="padding:1rem 1.2rem;margin:0" id="tplGrid"></div>
+  </div>
+
+  <div class="chip-row" id="docChips"></div>
   <div class="card">
     <div class="cs"><span class="si">🔍</span><input type="text" id="docSearch" oninput="renderDocs()" data-i18n-placeholder="docs_search" placeholder="Keresés: dokumentum, ügyfél..."></div>
     <div class="tw"><table>
       <thead><tr>
         <th data-i18n="th_doc">Dokumentum</th><th data-i18n="th_cust_name">Ügyfél</th><th data-i18n="th_type">Típus</th>
-        <th data-i18n="th_sign">Aláírás</th><th data-i18n="th_date">Dátum</th>
+        <th data-i18n="th_sign">Aláírás</th><th data-i18n="th_origin">Forrás</th><th data-i18n="th_date">Dátum</th>
       </tr></thead>
       <tbody id="docBody"></tbody>
     </table></div>
@@ -915,6 +980,31 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
 
 </div></div></div>
 
+<!-- Opportunity modal -->
+<div class="opp-backdrop" id="oppBackdrop" role="presentation" onclick="if(event.target===this)closeOpportunity()">
+  <div class="opp-modal" role="dialog" aria-modal="true" aria-labelledby="oppTitle" onclick="event.stopPropagation()">
+    <header class="opp-head">
+      <div>
+        <h2 id="oppTitle">—</h2>
+        <div class="opp-sub" id="oppSub"></div>
+      </div>
+      <div class="opp-head-actions">
+        <button type="button" class="bpp" style="background:var(--s2);color:var(--tx)" onclick="oppCall()"><span data-i18n="opp_call">Hívás</span></button>
+        <button type="button" class="bpp" onclick="oppGenDoc('quote')"><span data-i18n="opp_gen_quote">Ajánlat PDF</span></button>
+        <button type="button" class="bpp" onclick="oppGenDoc('contract')"><span data-i18n="opp_gen_contract">Szerződés + CollectSign</span></button>
+        <button type="button" class="btn-cancel" onclick="closeOpportunity()" data-i18n="opp_close">Bezár</button>
+      </div>
+    </header>
+    <div class="opp-body">
+      <nav class="opp-side" id="oppSide" aria-label="Szekciók"></nav>
+      <div class="opp-content" id="oppContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Partner edit modal -->
+<div id="partnerEditHost"></div>
+
 <script src="kaizo-api.js"></script>
 <script src="kaizo-crm-i18n.js"></script>
 <script>
@@ -927,7 +1017,7 @@ function t(k) {
   if (I18N.hu[k] !== undefined) return I18N.hu[k];
   return k;
 }
-const PAGE_KEY = { dashboard:'page_dashboard', pipeline:'page_pipeline', customers:'page_customers', leads:'page_leads', activities:'page_activities', forecast:'page_forecast', team:'page_team', settings:'page_settings', detail:'page_detail', 'new-lead':'page_new_lead', 'new-customer':'page_new_customer', 'new-activity':'page_new_activity', tickets:'page_tickets', projects:'page_projects', marketing:'page_marketing', automations:'page_automations', ai:'page_ai', documents:'page_documents', bi:'page_bi' };
+const PAGE_KEY = { dashboard:'page_dashboard', pipeline:'page_pipeline', customers:'page_customers', partners:'page_partners', leads:'page_leads', activities:'page_activities', forecast:'page_forecast', team:'page_team', settings:'page_settings', detail:'page_detail', 'new-lead':'page_new_lead', 'new-customer':'page_new_customer', 'new-activity':'page_new_activity', tickets:'page_tickets', projects:'page_projects', marketing:'page_marketing', automations:'page_automations', ai:'page_ai', documents:'page_documents', bi:'page_bi' };
 function applyStaticI18n() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n'); if (!k) return;
@@ -956,6 +1046,7 @@ function setLang(lang) {
   applyPeriod(activePeriod);
   renderPipeline(); renderCust(); renderLeads(); renderActs(); renderTeam(); renderFunnel(); renderModules();
   if(currentNavPage==='bi') renderBI();
+  if(oppLeadId!=null) paintOpportunity();
   const d = PD[activePeriod];
   if (d) { updateDashChart(d); updateForecastChart(d); }
   setConnBadge(connBadgeState);
@@ -1054,14 +1145,40 @@ const AUTOS = [
   {when:'Lead 7 nap inaktív',then:'Follow-up hívás a felelősnek'},
   {when:'Ticket SLA < 1 óra',then:'Értesítés a sor vezetőjének'},
 ];
-const DOCS = [
-  {name:'Ajánlat v2 — Robot automatizálás',partner:'Gyártó Zrt.',type:'Ajánlat',sign:'—',date:'2026-03-12'},
-  {name:'Szerződés — HR rendszer',partner:'Logisztika Kft.',type:'Szerződés',sign:'CollectSign · Kiküldve',date:'2026-03-18'},
-  {name:'Szerződés — Pénzügyi modul',partner:'Holding Group',type:'Szerződés',sign:'Aláírva ✓',date:'2026-03-08'},
-  {name:'Teljesítési igazolás — modul 1',partner:'Holding Group',type:'TIG',sign:'—',date:'2026-03-20'},
-  {name:'Ajánlat — IoT platform',partner:'Smart Zrt.',type:'Ajánlat',sign:'—',date:'2026-03-15'},
-  {name:'ÁSZF melléklet',partner:'Logisztika Kft.',type:'Melléklet',sign:'CollectSign',date:'2026-03-18'},
+let DOCS = [
+  {name:'Ajánlat v2 — Robot automatizálás',partner:'Gyártó Zrt.',type:'quote',typeLabel:'Ajánlat',sign:'—',origin:'generated',date:'2026-03-12',lead:'Robot automatizálás'},
+  {name:'Szerződés — HR rendszer',partner:'Logisztika Kft.',type:'contract',typeLabel:'Szerződés',sign:'CollectSign · Kiküldve',origin:'generated',date:'2026-03-18',lead:'HR rendszer'},
+  {name:'Szerződés — Pénzügyi modul (aláírt)',partner:'Holding Group',type:'contract',typeLabel:'Szerződés',sign:'Aláírva ✓',origin:'signed',date:'2026-03-08',lead:'Pénzügyi modul'},
+  {name:'Teljesítési igazolás — modul 1',partner:'Holding Group',type:'tig',typeLabel:'TIG',sign:'—',origin:'generated',date:'2026-03-20',lead:'Pénzügyi modul'},
+  {name:'Ajánlat — IoT platform',partner:'Smart Zrt.',type:'quote',typeLabel:'Ajánlat',sign:'—',origin:'generated',date:'2026-03-15',lead:'IoT platform'},
+  {name:'ÁSZF melléklet',partner:'Logisztika Kft.',type:'attach',typeLabel:'Melléklet',sign:'CollectSign',origin:'generated',date:'2026-03-18',lead:'HR rendszer'},
+  {name:'Ajánlat — CRM integráció',partner:'Tech Kft.',type:'quote',typeLabel:'Ajánlat',sign:'—',origin:'generated',date:'2026-03-10',lead:'CRM integráció'},
+  {name:'Szerződés tervezet — IoT',partner:'Smart Zrt.',type:'contract',typeLabel:'Szerződés',sign:'Piszkozat',origin:'generated',date:'2026-03-19',lead:'IoT platform'},
+  {name:'Beszerzési specifikáció.pdf',partner:'Gyártó Zrt.',type:'upload',typeLabel:'Feltöltött',sign:'—',origin:'upload',date:'2026-03-05',lead:'Robot automatizálás'},
+  {name:'Aláírt NDÁ — Holding',partner:'Holding Group',type:'contract',typeLabel:'Szerződés',sign:'Aláírva ✓',origin:'signed',date:'2026-02-28',lead:'Pénzügyi modul'},
+  {name:'Ügyfél organigram.xlsx',partner:'Tech Kft.',type:'upload',typeLabel:'Feltöltött',sign:'—',origin:'upload',date:'2026-03-01',lead:'CRM integráció'},
+  {name:'Ajánlat — ERP bevezetés',partner:'Kovács Bt.',type:'quote',typeLabel:'Ajánlat',sign:'—',origin:'generated',date:'2026-03-21',lead:'ERP bevezetés'},
 ];
+let TEMPLATES = [
+  {id:'tq1',kind:'quote',name:'ERP / modul ajánlat',desc:'Cégadatok + tételek + érvényesség. PDF sablon.'},
+  {id:'tq2',kind:'quote',name:'Robot / automatizálás ajánlat',desc:'Műszaki melléklet + implementációs ütem.'},
+  {id:'tc1',kind:'contract',name:'Szolgáltatási szerződés',desc:'CollectSign-kész. Felek, díj, SLA, ÁSZF.'},
+  {id:'tc2',kind:'contract',name:'Megvalósítási szerződés',desc:'Mérföldkövek + TIG + díjbekérő kapcsolás.'},
+];
+let PARTNERS = [
+  {id:1,name:'Kovács Bt.',taxId:'12345678-1-41',registry:'01-06-512345',bank:'11773016-11111111-00000000',bankName:'OTP',address:'1051 Budapest, Vörösmarty tér 1.',contact:'Kovács János',email:'info@kovacs.hu',phone:'+36 1 234 5678',vatExempt:false,industry:'IT / Technológia'},
+  {id:2,name:'Tech Kft.',taxId:'23456789-2-42',registry:'09-09-623456',bank:'10918001-00000001-12345678',bankName:'UniCredit',address:'4025 Debrecen, Piac u. 12.',contact:'Tóth Péter',email:'sales@tech.hu',phone:'+36 20 345 6789',vatExempt:false,industry:'IT / Technológia'},
+  {id:3,name:'Gyártó Zrt.',taxId:'34567890-2-08',registry:'08-10-734567',bank:'10300002-20111111-49013289',bankName:'MBH',address:'9021 Győr, Baross út 5.',contact:'Nagy Imre',email:'ceo@gyarto.hu',phone:'+36 30 456 7890',vatExempt:false,industry:'Gyártás'},
+  {id:4,name:'Logisztika Kft.',taxId:'45678901-1-02',registry:'02-09-845678',bank:'11731001-20000000-00000000',bankName:'OTP',address:'7621 Pécs, Király u. 8.',contact:'Varga Eszter',email:'hr@logisztika.hu',phone:'+36 70 567 8901',vatExempt:false,industry:'Logisztika'},
+  {id:5,name:'Holding Group',taxId:'56789012-2-41',registry:'01-10-956789',bank:'12001008-00123456-00100001',bankName:'Raiffeisen',address:'1054 Budapest, Szabadság tér 7.',contact:'Horváth Gábor',email:'cfo@holding.hu',phone:'+36 30 789 0123',vatExempt:false,industry:'Pénzügy'},
+  {id:6,name:'Smart Zrt.',taxId:'67890123-2-41',registry:'01-10-067890',bank:'11600006-00000000-12345678',bankName:'Erste',address:'1117 Budapest, Infopark sétány 1.',contact:'Molnár Dávid',email:'cto@smart.hu',phone:'+36 30 123 4567',vatExempt:false,industry:'IT / Technológia'},
+  {id:7,name:'E-com Kft.',taxId:'78901234-1-05',registry:'05-09-178901',bank:'10700024-12345678-51100005',bankName:'CIB',address:'3525 Miskolc, Széchenyi u. 3.',contact:'Szabó Anna',email:'dev@ecom.hu',phone:'+36 20 890 1234',vatExempt:true,industry:'Kereskedelem'},
+  {id:8,name:'Builder Zrt.',taxId:'89012345-2-07',registry:'07-10-289012',bank:'10402142-50526552-57531009',bankName:'K&H',address:'8000 Székesfehérvár, Budai út 2.',contact:'Fekete László',email:'pm@builder.hu',phone:'+36 1 901 2345',vatExempt:false,industry:'Gyártás'},
+];
+let docFilter = 'all';
+let oppLeadId = null;
+let oppSection = 'details';
+let partnerEditId = null;
 let biChartInst = null;
 
 
@@ -1201,7 +1318,7 @@ function renderPipeline() {
         </div>`;
 
       card.addEventListener('click', () => {
-        if (!card.classList.contains('was-dragging')) showDetail('lead', l.id);
+        if (!card.classList.contains('was-dragging')) openOpportunity(l.id);
         card.classList.remove('was-dragging');
       });
 
@@ -1317,7 +1434,7 @@ function renderLeads() {
   el('lProb').textContent = Math.round(pp.reduce((s,l)=>s+l.probability,0)/(pp.length||1))+'%';
   el('lOver').textContent = list.filter(l=>isOverdue(l.date_deadline)&&l.stageId!==5&&l.stageId!==6).length;
   const L = { u:t('th_lead_partner'), o:t('th_opportunity'), s:t('th_salesperson'), st:t('th_stage'), e:t('th_exp_rev'), pr:t('th_prob'), dl:t('th_deadline'), pi:t('th_prio') };
-  el('lBody').innerHTML = list.map(l=>`<tr onclick="showDetail('lead',${l.id})">
+  el('lBody').innerHTML = list.map(l=>`<tr onclick="openOpportunity(${l.id})">
     <td data-label="${L.u}"><div style="display:flex;align-items:center;gap:.5rem"><div class="av" style="background:${AVC[l.user]||'#555'}">${l.partner_name.substring(0,2)}</div>
     <div><div>${l.partner_name}</div><div style="font-size:.68rem;color:var(--mu)">${l.email}</div></div></div></td>
     <td data-label="${L.o}">${l.name}</td>
@@ -1497,7 +1614,7 @@ function showDetail(type, id) {
         <div class="tw"><table>
           <thead><tr><th>${t('tbl_opp')}</th><th>${t('tbl_stage')}</th><th>${t('tbl_exp_rev')}</th><th>${t('tbl_prob')}</th><th>${t('th_deadline')}</th></tr></thead>
           <tbody>${custLeads.map(l=>`
-            <tr onclick="showDetail('lead',${l.id})">
+            <tr onclick="openOpportunity(${l.id})">
               <td>${l.name}</td>
               <td><span class="badge ${stageBadgeClass(l.stageId)}">${stageName(l.stageId)}</span></td>
               <td style="font-family:'DM Mono',monospace;color:var(--cyan)">${fM(l.expected_revenue)}</td>
@@ -1535,7 +1652,7 @@ function showDetail(type, id) {
         <div class="df"><div class="df-l">${t('th_owner')}</div><div class="df-v">${item.user}</div></div>
         <div class="df"><div class="df-l">${t('th_deadline')}</div><div class="df-v mono" style="color:${isOverdue(item.deadline)?'var(--red)':'var(--tx)'}">${item.deadline}${isOverdue(item.deadline)?' ⚠':''}</div></div>
         <div class="df"><div class="df-l">${t('tbl_partner')}</div><div class="df-v">${item.partner}</div></div>
-        <div class="df"><div class="df-l">${t('df_related_lead')}</div><div class="df-v" style="color:var(--cyan);cursor:pointer" onclick="${relLead?`showDetail('lead',${relLead.id})`:'void(0)'}">${item.lead}</div></div>
+        <div class="df"><div class="df-l">${t('df_related_lead')}</div><div class="df-v" style="color:var(--cyan);cursor:pointer" onclick="${relLead?`openOpportunity(${relLead.id})`:'void(0)'}">${item.lead}</div></div>
         <div class="df"><div class="df-l">${t('th_state')}</div><div class="df-v">${actStatusHtml(item.status)}</div></div>
       </div>
       ${item.notes?`<div class="card"><div class="ch"><span class="ct">${t('note_agenda')}</span></div><div style="padding:1rem 1.2rem;font-size:.82rem;color:var(--dim)">${item.notes}</div></div>`:''}`;
@@ -1568,7 +1685,7 @@ function showDetail(type, id) {
         <div class="tw"><table>
           <thead><tr><th>${t('tbl_opp')}</th><th>${t('th_cust_name')}</th><th>${t('tbl_stage')}</th><th>${t('tbl_exp_short')}</th><th>${t('th_deadline')}</th></tr></thead>
           <tbody>${memberLeads.filter(l=>l.stageId!==6).map(l=>`
-            <tr onclick="showDetail('lead',${l.id})">
+            <tr onclick="openOpportunity(${l.id})">
               <td>${l.name}</td><td>${l.partner_name}</td>
               <td><span class="badge ${stageBadgeClass(l.stageId)}">${stageName(l.stageId)}</span></td>
               <td style="font-family:'DM Mono',monospace;color:var(--cyan)">${fM(l.expected_revenue)}</td>
@@ -2092,17 +2209,271 @@ function renderAutomations(){
   if(!el('autoList'))return;
   el('autoList').innerHTML=AUTOS.map(a=>`<div class="auto-rule"><div class="auto-if">${t('auto_if')} <strong style="color:var(--tx);font-weight:500;text-transform:none;letter-spacing:0">${a.when}</strong></div><div class="auto-then">${t('auto_then')} <span>${a.then}</span></div></div>`).join('');
 }
-function renderDocs(){
-  const q=(el('docSearch')?.value||'').toLowerCase();
-  const rows=DOCS.filter(d=>!q||`${d.name} ${d.partner} ${d.type}`.toLowerCase().includes(q));
-  if(!el('docBody'))return;
-  el('docBody').innerHTML=rows.map(d=>`<tr onclick="showToast('${d.name.replace(/'/g,"\\'")}')">
-    <td data-label="${t('th_doc')}">${d.name}</td><td data-label="${t('th_cust_name')}">${d.partner}</td>
-    <td data-label="${t('th_type')}"><span class="badge bn">${d.type}</span></td>
-    <td data-label="${t('th_sign')}" style="font-size:.74rem;color:var(--dim)">${d.sign}</td>
-    <td data-label="${t('th_date')}" style="font-family:'DM Mono',monospace">${d.date}</td>
-  </tr>`).join('');
+function docTypeLabel(d){
+  const map={quote:'docs_type_quote',contract:'docs_type_contract',tig:'docs_type_tig',attach:'docs_type_attach',upload:'docs_type_upload'};
+  return t(map[d.type]||'docs_type_upload');
 }
+function docOriginLabel(d){
+  const map={generated:'docs_origin_gen',signed:'docs_origin_signed',upload:'docs_origin_upload'};
+  return t(map[d.origin]||'docs_origin_gen');
+}
+function setDocFilter(f){ docFilter=f; renderDocs(); }
+function renderDocs(){
+  const qs=(el('docSearch')?.value||'').toLowerCase();
+  const chips=[
+    {id:'all',lab:t('docs_f_all')},
+    {id:'quote',lab:t('docs_f_quote')},
+    {id:'contract',lab:t('docs_f_contract')},
+    {id:'signed',lab:t('docs_f_signed')},
+    {id:'upload',lab:t('docs_f_upload')},
+  ];
+  if(el('docChips')){
+    el('docChips').innerHTML=chips.map(c=>`<button type="button" class="chip ${docFilter===c.id?'on':''}" onclick="setDocFilter('${c.id}')">${c.lab}</button>`).join('');
+  }
+  if(el('tplGrid')){
+    el('tplGrid').innerHTML=TEMPLATES.map(tp=>`
+      <div class="tpl-card" onclick="useTemplate('${tp.id}')">
+        <h4>${tp.name}</h4>
+        <p>${tp.desc}</p>
+        <div style="margin-top:.55rem"><span class="badge ${tp.kind==='quote'?'bq':'bp2'}">${tp.kind==='quote'?t('docs_type_quote'):t('docs_type_contract')}</span></div>
+      </div>`).join('');
+  }
+  let rows=DOCS.filter(d=>{
+    if(docFilter==='quote') return d.type==='quote';
+    if(docFilter==='contract') return d.type==='contract';
+    if(docFilter==='signed') return d.origin==='signed' || /aláírva/i.test(d.sign||'');
+    if(docFilter==='upload') return d.origin==='upload' || d.type==='upload';
+    return true;
+  });
+  rows=rows.filter(d=>!qs||`${d.name} ${d.partner} ${docTypeLabel(d)} ${d.lead||''}`.toLowerCase().includes(qs));
+  if(!el('docBody'))return;
+  el('docBody').innerHTML=rows.map(d=>{
+    const lead=LEADS.find(l=>l.name===d.lead);
+    const open=lead?`openOpportunity(${lead.id})`:`showToast('${d.name.replace(/'/g,"\\'")}')`;
+    return `<tr onclick="${open}">
+      <td data-label="${t('th_doc')}">${d.name}</td><td data-label="${t('th_cust_name')}">${d.partner}</td>
+      <td data-label="${t('th_type')}"><span class="badge bn">${docTypeLabel(d)}</span></td>
+      <td data-label="${t('th_sign')}" style="font-size:.74rem;color:var(--dim)">${d.sign}</td>
+      <td data-label="${t('th_origin')}" style="font-size:.72rem;color:var(--mu)">${docOriginLabel(d)}</td>
+      <td data-label="${t('th_date')}" style="font-family:'DM Mono',monospace">${d.date}</td>
+    </tr>`;
+  }).join('')||`<tr><td colspan="6" style="text-align:center;color:var(--mu);padding:1.2rem">${t('docs_empty')}</td></tr>`;
+}
+function useTemplate(id){
+  const tp=TEMPLATES.find(x=>x.id===id); if(!tp) return;
+  showToast(t('docs_tpl_use_toast').replace('%s', tp.name));
+}
+
+/* ══ PARTNERS ══ */
+function renderPartners(){
+  const qs=(el('partnerSearch')?.value||'').toLowerCase();
+  const list=PARTNERS.filter(p=>!qs||`${p.name} ${p.taxId} ${p.contact} ${p.email}`.toLowerCase().includes(qs));
+  if(!el('partnerGrid')) return;
+  el('partnerGrid').innerHTML=list.map(p=>{
+    const opps=LEADS.filter(l=>l.partner_name===p.name).length;
+    const docs=DOCS.filter(d=>d.partner===p.name).length;
+    return `<div class="p-card" onclick="openPartnerDetail(${p.id})">
+      <h3>${p.name}</h3>
+      <div class="p-meta">${p.taxId||'—'} · ${p.vatExempt?t('partners_vat_free'):t('partners_vat_on')}
+        <br>${p.registry||'—'} · ${p.bankName||'—'}</div>
+      <div class="p-contact">${p.contact||'—'} · ${p.email||''}<br>${p.address||''}</div>
+      <div class="p-foot">
+        <span class="badge bn">${opps} ${t('partners_opps')}</span>
+        <span class="badge bdr">${docs} ${t('partners_docs')}</span>
+        <button type="button" class="btn-draft" style="padding:.25rem .7rem;font-size:.68rem" onclick="event.stopPropagation();openPartnerEdit(${p.id})">${t('partners_edit')}</button>
+      </div>
+    </div>`;
+  }).join('')||`<div style="color:var(--mu);padding:1rem">${t('partners_empty')}</div>`;
+}
+function openPartnerDetail(id){
+  const p=PARTNERS.find(x=>x.id===id); if(!p) return;
+  const first=LEADS.find(l=>l.partner_name===p.name);
+  if(first) openOpportunity(first.id);
+  else openPartnerEdit(id);
+}
+function openPartnerEdit(id){
+  partnerEditId=id;
+  const found=id==null?null:PARTNERS.find(x=>x.id===id);
+  if(id!=null&&!found) return;
+  const p=found||{name:'',taxId:'',registry:'',bank:'',bankName:'',address:'',contact:'',email:'',phone:'',vatExempt:false};
+  const host=el('partnerEditHost');
+  host.innerHTML=`<div class="partner-modal-backdrop" onclick="if(event.target===this)closePartnerEdit()">
+    <div class="partner-modal" role="dialog" aria-modal="true">
+      <h3 style="font-family:'Syne',sans-serif;margin:0 0 1rem">${id==null?t('partners_new'):t('partners_edit_title')}</h3>
+      <div class="form-grid cols1" style="padding:0">
+        <div class="fg"><label class="form-label">${t('nc_company_name')}</label><input class="form-input" id="pe-name" value="${escAttr(p.name||'')}"></div>
+        <div class="fg"><label class="form-label">${t('nc_tax')}</label><input class="form-input" id="pe-tax" value="${escAttr(p.taxId||'')}" placeholder="12345678-1-41"></div>
+        <div class="fg"><label class="form-label">${t('partners_registry')}</label><input class="form-input" id="pe-reg" value="${escAttr(p.registry||'')}"></div>
+        <div class="fg"><label class="form-label">${t('partners_bank')}</label><input class="form-input" id="pe-bank" value="${escAttr(p.bank||'')}"></div>
+        <div class="fg"><label class="form-label">${t('partners_bank_name')}</label><input class="form-input" id="pe-bankn" value="${escAttr(p.bankName||'')}"></div>
+        <div class="fg"><label class="form-label">${t('partners_address')}</label><input class="form-input" id="pe-addr" value="${escAttr(p.address||'')}"></div>
+        <div class="fg"><label class="form-label">${t('df_contact')}</label><input class="form-input" id="pe-contact" value="${escAttr(p.contact||'')}"></div>
+        <div class="fg"><label class="form-label">${t('th_email')}</label><input class="form-input" id="pe-email" value="${escAttr(p.email||'')}"></div>
+        <div class="fg"><label class="form-label">${t('th_phone')}</label><input class="form-input" id="pe-phone" value="${escAttr(p.phone||'')}"></div>
+      </div>
+      <div class="form-actions" style="padding:1rem 0 0;border:none">
+        <button type="button" class="btn-cancel" onclick="closePartnerEdit()">${t('nl_cancel')}</button>
+        <button type="button" class="btn-save" onclick="savePartnerEdit()">${t('partners_save')}</button>
+      </div>
+    </div>
+  </div>`;
+}
+function closePartnerEdit(){ el('partnerEditHost').innerHTML=''; partnerEditId=null; }
+function escAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function savePartnerEdit(){
+  const name=(el('pe-name')?.value||'').trim();
+  if(!name){ showToast(t('toast_need_company')); return; }
+  const row={
+    name, taxId:el('pe-tax').value.trim(), registry:el('pe-reg').value.trim(),
+    bank:el('pe-bank').value.trim(), bankName:el('pe-bankn').value.trim(),
+    address:el('pe-addr').value.trim(), contact:el('pe-contact').value.trim(),
+    email:el('pe-email').value.trim(), phone:el('pe-phone').value.trim(), vatExempt:false
+  };
+  if(partnerEditId==null){
+    const nid=Math.max(0,...PARTNERS.map(p=>p.id))+1;
+    PARTNERS.push({id:nid,industry:'—',...row});
+  } else {
+    const i=PARTNERS.findIndex(p=>p.id===partnerEditId);
+    if(i>=0) PARTNERS[i]={...PARTNERS[i],...row};
+  }
+  closePartnerEdit();
+  renderPartners();
+  showToast(t('partners_saved'));
+}
+
+/* ══ OPPORTUNITY MODAL ══ */
+const OPP_SECTIONS=[
+  {id:'details',key:'opp_tab_details'},
+  {id:'quote',key:'opp_tab_quote'},
+  {id:'docs',key:'opp_tab_docs'},
+  {id:'sign',key:'opp_tab_sign'},
+  {id:'tasks',key:'opp_tab_tasks'},
+  {id:'notes',key:'opp_tab_notes'},
+];
+function openOpportunity(id){
+  const lead=LEADS.find(l=>String(l.id)===String(id)); if(!lead) return;
+  oppLeadId=lead.id; oppSection='details';
+  el('oppBackdrop').classList.add('open');
+  document.body.style.overflow='hidden';
+  paintOpportunity();
+}
+function closeOpportunity(){
+  el('oppBackdrop').classList.remove('open');
+  document.body.style.overflow='';
+  oppLeadId=null;
+}
+function setOppSection(s){ oppSection=s; paintOpportunity(); }
+function paintOpportunity(){
+  const lead=LEADS.find(l=>l.id===oppLeadId); if(!lead) return;
+  const partner=PARTNERS.find(p=>p.name===lead.partner_name);
+  el('oppTitle').textContent=lead.partner_name;
+  el('oppSub').innerHTML=`${lead.name} · <span class="badge ${stageBadgeClass(lead.stageId)}">${stageName(lead.stageId)}</span> · ${lead.user} · ${fM(lead.expected_revenue)}`;
+  el('oppSide').innerHTML=OPP_SECTIONS.map(s=>`<button type="button" class="${oppSection===s.id?'active':''}" onclick="setOppSection('${s.id}')">${t(s.key)}</button>`).join('');
+  const docs=DOCS.filter(d=>d.partner===lead.partner_name || d.lead===lead.name);
+  const quotes=docs.filter(d=>d.type==='quote');
+  const contracts=docs.filter(d=>d.type==='contract');
+  const signed=docs.filter(d=>d.origin==='signed'||/aláírva/i.test(d.sign||''));
+  const uploads=docs.filter(d=>d.origin==='upload'||d.type==='upload');
+  const acts=ACTS.filter(a=>a.lead===lead.name||a.partner===lead.partner_name);
+  let body='';
+  if(oppSection==='details'){
+    body=`<div class="opp-kv">
+      <div class="df"><div class="df-l">${t('df_opp_name')}</div><div class="df-v">${lead.name}</div></div>
+      <div class="df"><div class="df-l">${t('df_customer')}</div><div class="df-v">${lead.partner_name}</div></div>
+      <div class="df"><div class="df-l">${t('th_salesperson')}</div><div class="df-v">${lead.user}</div></div>
+      <div class="df"><div class="df-l">${t('th_email')}</div><div class="df-v mono">${lead.email}</div></div>
+      <div class="df"><div class="df-l">${t('th_phone')}</div><div class="df-v mono">${lead.phone}</div></div>
+      <div class="df"><div class="df-l">${t('df_source')}</div><div class="df-v">${lead.source||'—'}</div></div>
+      <div class="df"><div class="df-l">${t('df_exp_rev')}</div><div class="df-v mono" style="color:var(--cyan)">${fM(lead.expected_revenue)}</div></div>
+      <div class="df"><div class="df-l">${t('df_prob')}</div><div class="df-v mono">${lead.probability}%</div></div>
+      <div class="df"><div class="df-l">${t('df_close')}</div><div class="df-v mono">${lead.date_deadline||'—'}</div></div>
+    </div>
+    ${partner?`<div class="card" style="margin-bottom:1rem"><div class="ch"><span class="ct">${t('opp_partner_block')}</span><span class="ca" onclick="closeOpportunity();nav('partners',null)">${t('opp_open_partner')}</span></div>
+      <div style="padding:1rem 1.2rem;font-size:.78rem;color:var(--dim);line-height:1.6">
+        <strong style="color:var(--tx)">${partner.name}</strong> · ${partner.taxId||'—'}<br>
+        ${partner.address||''}<br>${partner.contact||''} · ${partner.email||''} · ${partner.phone||''}<br>
+        ${t('partners_bank')}: ${partner.bank||'—'} (${partner.bankName||'—'})
+      </div></div>`:''}
+    ${lead.notes?`<div class="card"><div class="ch"><span class="ct">${t('df_note')}</span></div><div style="padding:1rem 1.2rem;font-size:.82rem;color:var(--dim)">${lead.notes}</div></div>`:''}`;
+  } else if(oppSection==='quote'){
+    body=`<div class="mod-banner" style="margin-bottom:1rem">${t('opp_quote_banner')}</div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">
+        <button type="button" class="bpp" onclick="oppGenDoc('quote')">${t('opp_gen_quote')}</button>
+        <button type="button" class="bpp" style="background:var(--s2);color:var(--tx)" onclick="oppGenDoc('contract')">${t('opp_gen_contract')}</button>
+        <button type="button" class="btn-draft" onclick="nav('documents',null);closeOpportunity()">${t('opp_pick_tpl')}</button>
+      </div>
+      <div class="card" style="margin-bottom:1rem"><div class="ch"><span class="ct">${t('docs_f_quote')}</span></div>
+        <div style="padding:0 1.2rem">${quotes.map(docRowHtml).join('')||emptyDoc()}</div></div>
+      <div class="card"><div class="ch"><span class="ct">${t('docs_f_contract')}</span></div>
+        <div style="padding:0 1.2rem">${contracts.map(docRowHtml).join('')||emptyDoc()}</div></div>`;
+  } else if(oppSection==='docs'){
+    body=`<div class="chip-row">
+      <span class="badge bn">${docs.length} ${t('partners_docs')}</span>
+      <span class="badge bq">${quotes.length} ${t('docs_f_quote')}</span>
+      <span class="badge bp2">${contracts.length} ${t('docs_f_contract')}</span>
+      <span class="badge bw">${signed.length} ${t('docs_f_signed')}</span>
+      <span class="badge bdr">${uploads.length} ${t('docs_f_upload')}</span>
+    </div>
+    <div class="card"><div style="padding:0 1.2rem">${docs.map(docRowHtml).join('')||emptyDoc()}</div></div>
+    <div style="margin-top:1rem"><button type="button" class="bpp" onclick="showToast(t('docs_upload_toast'))">${t('docs_upload')}</button></div>`;
+  } else if(oppSection==='sign'){
+    const pending=contracts.filter(d=>/kiküldve|collectsign/i.test(d.sign||'')&&!/aláírva/i.test(d.sign||''));
+    body=`<div class="mod-banner">${t('opp_sign_banner')}</div>
+      <div class="card" style="margin-bottom:1rem"><div class="ch"><span class="ct">${t('opp_sign_pending')}</span></div>
+        <div style="padding:0 1.2rem">${pending.map(docRowHtml).join('')||emptyDoc()}</div></div>
+      <div class="card"><div class="ch"><span class="ct">${t('docs_f_signed')}</span></div>
+        <div style="padding:0 1.2rem">${signed.map(docRowHtml).join('')||emptyDoc()}</div></div>`;
+  } else if(oppSection==='tasks'){
+    body=`<div class="card"><div class="ch"><span class="ct">${t('df_activities')}</span><span class="ca" onclick="closeOpportunity();nav('new-activity',null)">${t('detail_new_todo')}</span></div>
+      <div class="tl">${acts.map(a=>`<div class="tl-item"><div class="tl-dot" style="background:${a.status==='overdue'?'var(--red)':a.status==='due'?'var(--orange)':'var(--cyan)'}"></div>
+        <div class="tl-info"><div class="tl-t">${a.type} ${a.summary}</div><div class="tl-m">${a.user} · ${actStatusHtml(a.status)}</div></div>
+        <div style="font-family:'DM Mono',monospace;font-size:.68rem">${a.deadline}</div></div>`).join('')||`<div style="padding:1rem;color:var(--mu)">${t('detail_no_act')}</div>`}</div></div>`;
+  } else if(oppSection==='notes'){
+    body=`<div class="card"><div class="ch"><span class="ct">${t('opp_tab_notes')}</span></div>
+      <div style="padding:1rem 1.2rem">
+        <textarea class="form-textarea" id="oppNoteDraft" placeholder="${t('opp_note_ph')}">${lead.notes||''}</textarea>
+        <div style="margin-top:.8rem"><button type="button" class="bpp" onclick="saveOppNote()">${t('opp_note_save')}</button></div>
+      </div></div>`;
+  }
+  el('oppContent').innerHTML=body;
+}
+function emptyDoc(){ return `<div style="padding:1rem 0;color:var(--mu);font-size:.8rem">${t('docs_empty')}</div>`; }
+function docRowHtml(d){
+  return `<div class="doc-row" onclick="showToast('${escAttr(d.name)}')">
+    <div class="dr-name">${d.name}<div class="dr-meta">${docTypeLabel(d)} · ${docOriginLabel(d)} · ${d.date}</div></div>
+    <span class="badge ${d.origin==='signed'?'bw':(/kiküldve/i.test(d.sign||'')?'bq':'bdr')}">${d.sign||'—'}</span>
+  </div>`;
+}
+function oppCall(){
+  const lead=LEADS.find(l=>l.id===oppLeadId); if(!lead) return;
+  showToast(`${t('opp_call')}: ${lead.phone}`);
+}
+function oppGenDoc(kind){
+  const lead=LEADS.find(l=>l.id===oppLeadId); if(!lead) return;
+  const today=new Date().toISOString().slice(0,10);
+  const name=kind==='quote'
+    ? `${t('docs_type_quote')} — ${lead.name}`
+    : `${t('docs_type_contract')} — ${lead.name}`;
+  DOCS.unshift({
+    name, partner:lead.partner_name, type:kind, typeLabel:kind==='quote'?t('docs_type_quote'):t('docs_type_contract'),
+    sign:kind==='contract'?'CollectSign · Kiküldve':'—',
+    origin:'generated', date:today, lead:lead.name
+  });
+  showToast(kind==='quote'?t('opp_gen_quote_ok'):t('opp_gen_contract_ok'));
+  if(oppSection==='quote'||oppSection==='docs'||oppSection==='sign') paintOpportunity();
+  else setOppSection(kind==='quote'?'quote':'sign');
+}
+function saveOppNote(){
+  const lead=LEADS.find(l=>l.id===oppLeadId); if(!lead) return;
+  lead.notes=el('oppNoteDraft')?.value||'';
+  showToast(t('opp_note_saved'));
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(el('partnerEditHost')?.innerHTML) closePartnerEdit();
+    else if(el('oppBackdrop')?.classList.contains('open')) closeOpportunity();
+  }
+});
 function renderAI(){
   const prompts=[
     {k:'ai_p1',out:'ai_o1'},{k:'ai_p2',out:'ai_o2'},{k:'ai_p3',out:'ai_o3'},{k:'ai_p4',out:'ai_o4'},{k:'ai_p5',out:'ai_o5'}
@@ -2144,7 +2515,7 @@ function renderBI(){
   ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:getComputedStyle(document.documentElement).getPropertyValue('--dim')||'#888',font:{size:11}}}},scales:{x:{ticks:{color:'#888'},grid:{display:false}},y:{ticks:{color:'#888'},grid:{color:'rgba(128,128,128,.12)'}}}}});
 }
 function renderModules(){
-  renderTickets(); renderProjects(); renderMarketing(); renderAutomations(); renderDocs(); renderAI();
+  renderTickets(); renderProjects(); renderMarketing(); renderAutomations(); renderDocs(); renderAI(); renderPartners();
 }
 
 
@@ -2152,8 +2523,8 @@ function renderModules(){
 function gSearchFn() {
   const v = el('gSearch').value;
   const pg = document.querySelector('.page.active')?.id?.replace('pg-','');
-  const map = {leads:'lSearch',customers:'cSearch',activities:'aSearch',team:'tmSearch',pipeline:'pSearch',tickets:'tkSearch',documents:'docSearch'};
-  const fnMap = {leads:renderLeads,customers:renderCust,activities:renderActs,team:renderTeam,pipeline:renderPipeline,tickets:renderTickets,documents:renderDocs};
+  const map = {leads:'lSearch',customers:'cSearch',partners:'partnerSearch',activities:'aSearch',team:'tmSearch',pipeline:'pSearch',tickets:'tkSearch',documents:'docSearch'};
+  const fnMap = {leads:renderLeads,customers:renderCust,partners:renderPartners,activities:renderActs,team:renderTeam,pipeline:renderPipeline,tickets:renderTickets,documents:renderDocs};
   const sid = map[pg]; if(sid){const e=el(sid);if(e)e.value=v;}
   fnMap[pg]?.();
 }
@@ -2172,7 +2543,7 @@ function nav(page, navEl) {
   el('tbTitle').textContent = t(PAGE_KEY[page] || 'page_dashboard');
   if(['forecast','team'].includes(page)) setTimeout(()=>{updateForecastChart(PD[activePeriod]);renderFunnel();},60);
   if(page==='bi') setTimeout(renderBI,60);
-  if(['tickets','projects','marketing','automations','ai','documents'].includes(page)) renderModules();
+  if(['tickets','projects','marketing','automations','ai','documents','partners'].includes(page)) renderModules();
   closeSB();
 }
 
