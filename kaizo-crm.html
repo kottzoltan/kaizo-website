@@ -287,12 +287,14 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
   <div class="ns" style="margin-top:.35rem">
     <div class="nl" data-i18n="sidebar_delivery">Teljesítés</div>
     <div class="ni" onclick="nav('projects',this)"><span class="ic">📁</span><span data-i18n="nav_projects">Projektek</span></div>
+    <div class="ni" onclick="nav('services',this)"><span class="ic">🔁</span><span data-i18n="nav_services">Szolgáltatások</span></div>
     <div class="ni" onclick="nav('documents',this)"><span class="ic">📄</span><span data-i18n="nav_documents">Dokumentumok</span></div>
   </div>
   <div class="ns" style="margin-top:.35rem">
     <div class="nl" data-i18n="sidebar_growth">Növekedés</div>
     <div class="ni" onclick="nav('marketing',this)"><span class="ic">📣</span><span data-i18n="nav_marketing">Marketing</span></div>
     <div class="ni" onclick="nav('automations',this)"><span class="ic">⚙️</span><span data-i18n="nav_automations">Automatizmusok</span></div>
+    <div class="ni" onclick="nav('integrations',this)"><span class="ic">🔗</span><span data-i18n="nav_integrations">Integrációk</span></div>
     <div class="ni" onclick="nav('ai',this)"><span class="ic">🤖</span><span data-i18n="nav_ai">AI asszisztens</span></div>
   </div>
   <div class="ns" style="margin-top:.35rem">
@@ -578,7 +580,7 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
     <h1 data-i18n="proj_title">Projektek &amp; mérföldkövek</h1>
     <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
   </div>
-  <div class="mod-banner" data-i18n="proj_banner">Nyert deal után a teljesítés: feladatok, határidők, mérföldkövek. Konfigurálható lépések — nem pályázatspecifikus sablon.</div>
+  <div class="mod-banner" data-i18n="proj_banner">Ügyfélprojektek: megrendelés teljesítés, feladatok, határidők, mérföldkövek. A nyert deal után is kézben — a havi szolgáltatások külön modulban.</div>
   <div class="kgrid">
     <div class="kc"><div class="kl" data-i18n="proj_k1">Aktív projekt</div><div class="kv">5</div><div class="kd up" data-i18n="pipe_active">aktív</div></div>
     <div class="kc"><div class="kl" data-i18n="proj_k2">Közelgő mérföldkő</div><div class="kv">2</div><div class="kd wa" data-i18n="tick_k2d">figyelem</div></div>
@@ -591,13 +593,38 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
   </div>
 </div>
 
+<!-- ══ HAVI SZOLGÁLTATÁSOK ══ -->
+<div class="page" id="pg-services">
+  <div class="phd">
+    <h1 data-i18n="svc_title">Havi szolgáltatások</h1>
+    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+  </div>
+  <div class="mod-banner" data-i18n="svc_banner">Visszatérő havi / éves díjak: megújítás, SLA, következő számlázás. A díjbekérő a külső számlázóban indul — a Kaizo emlékeztet és nyomon követ.</div>
+  <div class="kgrid">
+    <div class="kc"><div class="kl" data-i18n="svc_k1">Aktív szolgáltatás</div><div class="kv">12</div><div class="kd up" data-i18n="pipe_active">aktív</div></div>
+    <div class="kc"><div class="kl" data-i18n="svc_k2">MRR</div><div class="kv">4.8M</div><div class="kd up">▲ 6%</div></div>
+    <div class="kc"><div class="kl" data-i18n="svc_k3">Megújítás 30n</div><div class="kv">3</div><div class="kd wa" data-i18n="tick_k2d">figyelem</div></div>
+    <div class="kc"><div class="kl" data-i18n="svc_k4">Lejárt SLA</div><div class="kv">0</div><div class="kd up" data-i18n="tick_k4d">jó</div></div>
+  </div>
+  <div class="card">
+    <div class="cs"><span class="si">🔍</span><input type="text" id="svcSearch" oninput="renderServices()" data-i18n-placeholder="svc_search" placeholder="Keresés: szolgáltatás, ügyfél..."></div>
+    <div class="tw"><table>
+      <thead><tr>
+        <th data-i18n="th_service">Szolgáltatás</th><th data-i18n="th_cust_name">Ügyfél</th><th data-i18n="th_cycle">Ciklus</th>
+        <th data-i18n="th_fee">Díj</th><th data-i18n="th_next_bill">Következő</th><th data-i18n="th_status">Státusz</th>
+      </tr></thead>
+      <tbody id="svcBody"></tbody>
+    </table></div>
+  </div>
+</div>
+
 <!-- ══ MARKETING ══ -->
 <div class="page" id="pg-marketing">
   <div class="phd">
     <h1 data-i18n="mkt_title">Marketing</h1>
     <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
   </div>
-  <div class="mod-banner" data-i18n="mkt_banner">Hírlevél, automatizált e-mail sorozatok, webes űrlapok és forrásmérés — a lead a pipeline-ba esik, nem külön szigetbe.</div>
+  <div class="mod-banner" data-i18n="mkt_banner">Webes ajánlatkérő űrlap → lead a pipeline-ban. Hírlevél, nurture sorozat, forrásmérés — nem külön sziget.</div>
   <div class="kgrid">
     <div class="kc"><div class="kl" data-i18n="mkt_k1">Aktív kampány</div><div class="kv">4</div><div class="kd up" data-i18n="pipe_active">aktív</div></div>
     <div class="kc"><div class="kl" data-i18n="mkt_k2">Megnyitás</div><div class="kv">38%</div><div class="kd up">▲ 4pp</div></div>
@@ -625,10 +652,29 @@ tbody tr{cursor:pointer;}tbody tr:hover td{background:var(--s2);}
     <h1 data-i18n="auto_title">Automatizmusok</h1>
     <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
   </div>
-  <div class="mod-banner" data-i18n="auto_banner">Státuszváltás → e-mail vagy teendő. Follow-up emlékeztető, lejárt számla figyelés, CollectSign állapot — a robotréteg a CRM-ben.</div>
+  <div class="mod-banner" data-i18n="auto_banner">Automatizált ügyfél-utókövetés: státuszváltás → e-mail / teendő, inaktív lead follow-up, megújítási emlékeztető, CollectSign és fizetés — a robotréteg a CRM-ben.</div>
   <div class="card">
-    <div class="ch"><span class="ct" data-i18n="auto_rules">Szabályok</span><span class="badge bw" data-i18n="auto_active_n">6 aktív</span></div>
+    <div class="ch"><span class="ct" data-i18n="auto_rules">Szabályok</span><span class="badge bw" data-i18n="auto_active_n">9 aktív</span></div>
     <div id="autoList"></div>
+  </div>
+</div>
+
+<!-- ══ INTEGRÁCIÓK ══ -->
+<div class="page" id="pg-integrations">
+  <div class="phd">
+    <h1 data-i18n="int_title">Integrációk</h1>
+    <div class="phd-right"><span class="badge bn" data-i18n="demo_badge">Demó adat</span></div>
+  </div>
+  <div class="mod-banner" data-i18n="int_banner">Microsoft 365 (Outlook / Exchange / Naptár), meglévő IMAP/SMTP levelezés, webes ajánlatkérő űrlap webhook — a Kaizo a te eszközeidhez csatlakozik.</div>
+  <div class="r2">
+    <div class="card">
+      <div class="ch"><span class="ct" data-i18n="int_mail">Levelezés &amp; naptár</span></div>
+      <div class="ms-list" id="intMail"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct" data-i18n="int_web">Web &amp; egyéb</span></div>
+      <div class="ms-list" id="intWeb"></div>
+    </div>
   </div>
 </div>
 
@@ -1014,7 +1060,7 @@ function t(k) {
   if (I18N.hu[k] !== undefined) return I18N.hu[k];
   return k;
 }
-const PAGE_KEY = { dashboard:'page_dashboard', pipeline:'page_pipeline', customers:'page_customers', partners:'page_partners', leads:'page_leads', activities:'page_activities', forecast:'page_forecast', team:'page_team', settings:'page_settings', detail:'page_detail', 'new-lead':'page_new_lead', 'new-customer':'page_new_customer', 'new-activity':'page_new_activity', tickets:'page_tickets', projects:'page_projects', marketing:'page_marketing', automations:'page_automations', ai:'page_ai', documents:'page_documents', bi:'page_bi' };
+const PAGE_KEY = { dashboard:'page_dashboard', pipeline:'page_pipeline', customers:'page_customers', partners:'page_partners', leads:'page_leads', activities:'page_activities', forecast:'page_forecast', team:'page_team', settings:'page_settings', detail:'page_detail', 'new-lead':'page_new_lead', 'new-customer':'page_new_customer', 'new-activity':'page_new_activity', tickets:'page_tickets', projects:'page_projects', services:'page_services', marketing:'page_marketing', automations:'page_automations', integrations:'page_integrations', ai:'page_ai', documents:'page_documents', bi:'page_bi' };
 function applyStaticI18n() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n'); if (!k) return;
@@ -1130,18 +1176,46 @@ const CAMPAIGNS = [
   {name:'Új lead welcome (3 lépés)',type:'Sorozat',status:'active',sent:956},
 ];
 const FORMS = [
+  {name:'Ajánlatkérő űrlap — ügyfélweb',src:'Web',leads:41},
   {name:'Demo kérés — kaizo.hu',src:'Web',leads:38},
   {name:'Webinárium regisztráció',src:'Kampány',leads:17},
-  {name:'Árajánlat űrlap',src:'Landing',leads:7},
+  {name:'Árajánlat landing',src:'Landing',leads:7},
 ];
 const AUTOS = [
   {when:'Deal → Ajánlat',then:'E-mail az ügyfélnek + teendő a felelősnek'},
   {when:'Ajánlat elfogadva',then:'Szerződés sablon + CollectSign előkészítés'},
   {when:'CollectSign: Aláírva',then:'Deal → Megnyert + díjbekérő indítás a számlázóban'},
   {when:'Számla lejárt +3 nap',then:'Fizetési emlékeztető e-mail (sablon)'},
-  {when:'Lead 7 nap inaktív',then:'Follow-up hívás a felelősnek'},
+  {when:'Lead 7 nap inaktív',then:'Follow-up hívás / e-mail a felelősnek'},
+  {when:'Ajánlat lejár −3 nap',then:'Utókövető e-mail + teendő'},
+  {when:'Havi szolgáltatás megújítás −14 nap',then:'Értesítés felelősnek + ügyfél e-mail'},
+  {when:'Űrlap lead beérkezett',then:'Pipeline Új lead + welcome sorozat'},
   {when:'Ticket SLA < 1 óra',then:'Értesítés a sor vezetőjének'},
 ];
+const SERVICES = [
+  {name:'Kaizo CRM — Pro',partner:'Holding Group',cycle:'havi',fee:189000,next:'2026-04-01',status:'active'},
+  {name:'CollectSign csomag',partner:'Logisztika Kft.',cycle:'havi',fee:49000,next:'2026-04-05',status:'active'},
+  {name:'Support retainer',partner:'Gyártó Zrt.',cycle:'havi',fee:320000,next:'2026-03-28',status:'renew'},
+  {name:'Hosting + backup',partner:'Tech Kft.',cycle:'havi',fee:78000,next:'2026-04-12',status:'active'},
+  {name:'Éves licence — ERP modul',partner:'Smart Zrt.',cycle:'éves',fee:2100000,next:'2026-11-01',status:'active'},
+  {name:'Marketing automation',partner:'E-com Kft.',cycle:'havi',fee:95000,next:'2026-03-25',status:'renew'},
+  {name:'SLA Gold support',partner:'Builder Zrt.',cycle:'havi',fee:140000,next:'2026-04-08',status:'active'},
+  {name:'Dokumentum tárhely',partner:'Kovács Bt.',cycle:'havi',fee:12000,next:'2026-04-15',status:'paused'},
+];
+const INTEGRATIONS = {
+  mail: [
+    {name:'Microsoft 365 — Outlook',meta:'Exchange Online · naptár + e-mail',status:'connected'},
+    {name:'Microsoft 365 — Naptár',meta:'Meeting sync opportunity időpontokkal',status:'connected'},
+    {name:'IMAP / SMTP',meta:'Meglévő céges postaláda (nem M365)',status:'ready'},
+    {name:'Teams értesítés',meta:'Deal / ticket események (opcionális)',status:'ready'},
+  ],
+  web: [
+    {name:'Webes ajánlatkérő űrlap',meta:'Webhook → lead + forrásmérés',status:'connected'},
+    {name:'Számlázz.hu / Billingo',meta:'Díjbekérő, előleg, végszámla',status:'connected'},
+    {name:'NAV Online Számla',meta:'Bejövő / kimenő szinkron',status:'connected'},
+    {name:'CollectSign',meta:'E-aláírás állapot a CRM-ben',status:'connected'},
+  ],
+};
 let DOCS = [
   {name:'Ajánlat v2 — Robot automatizálás',partner:'Gyártó Zrt.',type:'quote',typeLabel:'Ajánlat',sign:'—',origin:'generated',date:'2026-03-12',lead:'Robot automatizálás'},
   {name:'Szerződés — HR rendszer',partner:'Logisztika Kft.',type:'contract',typeLabel:'Szerződés',sign:'CollectSign · Kiküldve',origin:'generated',date:'2026-03-18',lead:'HR rendszer'},
@@ -2206,6 +2280,34 @@ function renderAutomations(){
   if(!el('autoList'))return;
   el('autoList').innerHTML=AUTOS.map(a=>`<div class="auto-rule"><div class="auto-if">${t('auto_if')} <strong style="color:var(--tx);font-weight:500;text-transform:none;letter-spacing:0">${a.when}</strong></div><div class="auto-then">${t('auto_then')} <span>${a.then}</span></div></div>`).join('');
 }
+function svcStatusBadge(s){
+  const map={active:['bw','svc_st_active'],renew:['bq','svc_st_renew'],paused:['bdr','svc_st_paused']};
+  const [c,k]=map[s]||['bn','svc_st_active'];
+  return `<span class="badge ${c}">${t(k)}</span>`;
+}
+function renderServices(){
+  if(!el('svcBody'))return;
+  const qs=(el('svcSearch')?.value||'').toLowerCase();
+  const rows=SERVICES.filter(s=>!qs||`${s.name} ${s.partner}`.toLowerCase().includes(qs));
+  el('svcBody').innerHTML=rows.map(s=>`<tr onclick="showToast('${s.name.replace(/'/g,"\\'")}')">
+    <td data-label="${t('th_service')}">${s.name}</td>
+    <td data-label="${t('th_cust_name')}">${s.partner}</td>
+    <td data-label="${t('th_cycle')}">${s.cycle==='havi'?t('svc_cycle_m'):t('svc_cycle_y')}</td>
+    <td data-label="${t('th_fee')}" style="font-family:'DM Mono',monospace;color:var(--cyan)">${fM(s.fee)}</td>
+    <td data-label="${t('th_next_bill')}" style="font-family:'DM Mono',monospace">${s.next}</td>
+    <td data-label="${t('th_status')}">${svcStatusBadge(s.status)}</td>
+  </tr>`).join('');
+}
+function intStatusBadge(s){
+  const map={connected:['bw','int_st_on'],ready:['bn','int_st_ready'],off:['bdr','int_st_off']};
+  const [c,k]=map[s]||['bn','int_st_ready'];
+  return `<span class="badge ${c}">${t(k)}</span>`;
+}
+function renderIntegrations(){
+  const row=(x)=>`<div class="ms-row" onclick="showToast('${x.name.replace(/'/g,"\\'")}')"><div class="ms-name">${x.name}<div class="ms-meta">${x.meta}</div></div>${intStatusBadge(x.status)}</div>`;
+  if(el('intMail')) el('intMail').innerHTML=INTEGRATIONS.mail.map(row).join('');
+  if(el('intWeb')) el('intWeb').innerHTML=INTEGRATIONS.web.map(row).join('');
+}
 function docTypeLabel(d){
   const map={quote:'docs_type_quote',contract:'docs_type_contract',tig:'docs_type_tig',attach:'docs_type_attach',upload:'docs_type_upload'};
   return t(map[d.type]||'docs_type_upload');
@@ -2512,7 +2614,7 @@ function renderBI(){
   ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:getComputedStyle(document.documentElement).getPropertyValue('--dim')||'#888',font:{size:11}}}},scales:{x:{ticks:{color:'#888'},grid:{display:false}},y:{ticks:{color:'#888'},grid:{color:'rgba(128,128,128,.12)'}}}}});
 }
 function renderModules(){
-  renderTickets(); renderProjects(); renderMarketing(); renderAutomations(); renderDocs(); renderAI(); renderPartners();
+  renderTickets(); renderProjects(); renderServices(); renderMarketing(); renderAutomations(); renderIntegrations(); renderDocs(); renderAI(); renderPartners();
 }
 
 
@@ -2520,8 +2622,8 @@ function renderModules(){
 function gSearchFn() {
   const v = el('gSearch').value;
   const pg = document.querySelector('.page.active')?.id?.replace('pg-','');
-  const map = {leads:'lSearch',customers:'cSearch',partners:'partnerSearch',activities:'aSearch',team:'tmSearch',pipeline:'pSearch',tickets:'tkSearch',documents:'docSearch'};
-  const fnMap = {leads:renderLeads,customers:renderCust,partners:renderPartners,activities:renderActs,team:renderTeam,pipeline:renderPipeline,tickets:renderTickets,documents:renderDocs};
+  const map = {leads:'lSearch',customers:'cSearch',partners:'partnerSearch',activities:'aSearch',team:'tmSearch',pipeline:'pSearch',tickets:'tkSearch',documents:'docSearch',services:'svcSearch'};
+  const fnMap = {leads:renderLeads,customers:renderCust,partners:renderPartners,activities:renderActs,team:renderTeam,pipeline:renderPipeline,tickets:renderTickets,documents:renderDocs,services:renderServices};
   const sid = map[pg]; if(sid){const e=el(sid);if(e)e.value=v;}
   fnMap[pg]?.();
 }
@@ -2540,7 +2642,7 @@ function nav(page, navEl) {
   el('tbTitle').textContent = t(PAGE_KEY[page] || 'page_dashboard');
   if(['forecast','team'].includes(page)) setTimeout(()=>{updateForecastChart(PD[activePeriod]);renderFunnel();},60);
   if(page==='bi') setTimeout(renderBI,60);
-  if(['tickets','projects','marketing','automations','ai','documents','partners'].includes(page)) renderModules();
+  if(['tickets','projects','services','marketing','automations','integrations','ai','documents','partners'].includes(page)) renderModules();
   closeSB();
 }
 
